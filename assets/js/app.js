@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VALMORA v5 — Quiet Luxury Minimalism
+   VALMORA v6 — Quiet Luxury Minimalism
    Hero Limpa · Mesma Residência Dia/Noite com Auto-Demo · 4 Geometrias de Modais
    ========================================================================== */
 
@@ -615,15 +615,6 @@
       })
     );
   };
-
-  filterPills.forEach((p) =>
-    p.addEventListener("click", () => {
-      filterPills.forEach((x) => x.classList.remove("is-active"));
-      p.classList.add("is-active");
-      renderGallery(p.dataset.filter || "todas");
-      galleryTrack?.scrollTo({ left: 0, behavior: "smooth" });
-    })
-  );
 
   document.getElementById("galleryPrev")?.addEventListener("click", () => galleryTrack?.scrollBy({ left: -400, behavior: "smooth" }));
   document.getElementById("galleryNext")?.addEventListener("click", () => galleryTrack?.scrollBy({ left: 400, behavior: "smooth" }));
