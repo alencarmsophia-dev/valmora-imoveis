@@ -1,361 +1,328 @@
 /* ==========================================================================
-   VALMORA v2 — Imobiliária Boutique de Alto Padrão
-   Hero Switcher, Busca, Catálogo, Favoritos, Comparador, Tour, Simulador e 6 Modais
+   VALMORA v3 — Quiet Luxury Architectural Minimalism
+   11 Animações Distintas + 4 Geometrias de Modais (Split, Vertical, Lateral, Diagonal)
    ========================================================================== */
 
 (() => {
   const WHATSAPP_NUMBER = "5599984731371";
-  const STORAGE_FAVS = "valmora_v2_favs";
-  const STORAGE_CMP = "valmora_v2_cmp";
-  const MAX_COMPARE = 3;
+  const STORAGE_SAVED = "valmora_v3_saved";
 
-  const PROPERTIES = [
-    {
-      id: "espelho-azul",
-      code: "VLM-01",
-      name: "Residência Espelho Azul",
-      status: "Exclusivo",
-      purpose: "Pronto para Morar",
-      category: "beira-rio",
-      categoryLabel: "Residência Beira-Rio",
-      neighborhood: "Alto da Colina",
-      price: 9400000,
-      area: 840,
-      lot: "1.600 m²",
-      suites: 6,
-      garage: 8,
-      condo: 2400,
-      iptuAnnual: 11800,
-      img: "assets/img/residencia-05.jpg",
-      webp: "assets/img/residencia-05.webp",
-      desc: "Pavilhão envidraçado de pé-direito duplo com escada helicoidal escultural em travertino refletida sobre espelho d'água.",
-      highlights: [
-        "Escada helicoidal autoportante em travertino iluminado",
-        "Spa privativo com sauna úmida, cinema e academia completa",
-        "Usina solar fotovoltaica e automação residencial integral"
-      ],
-      specs: {
-        "Código": "VLM-01",
-        "Padrão Construtivo": "Alto Luxo Autoral",
-        "Climatização": "VRF Central Embutido",
-        "Lazer Privativo": "Piscina Raia + Spa + Cinema",
-        "Segurança": "Portaria Blindada 24h"
-      }
-    },
+  const RESIDENCES = [
     {
       id: "mirante-do-rio",
-      code: "VLM-02",
+      roman: "I",
       name: "Casa Mirante do Rio",
-      status: "Destaque",
-      purpose: "Pronto para Morar",
       category: "beira-rio",
-      categoryLabel: "Residência Beira-Rio",
-      neighborhood: "Beira-Rio",
+      location: "Beira-Rio · Imperatriz – MA",
       price: 6800000,
-      area: 680,
+      area: "680 m²",
       lot: "1.120 m²",
-      suites: 5,
-      garage: 6,
-      condo: 1850,
-      iptuAnnual: 8900,
+      suites: "5 Suítes",
+      garage: "6 Vagas",
+      wide: false,
       img: "assets/img/residencia-01.jpg",
       webp: "assets/img/residencia-01.webp",
       desc: "Arquitetura modernista branca com grandes balanços, jardim de palmeiras imperiais e piscina raia integrada ao living panorâmico.",
       highlights: [
-        "Pé-direito duplo de 6,4 m com esquadrias piso-teto recolhíveis",
+        "Pé-direito duplo de 6,4 m com esquadrias recolhíveis",
         "Adega climatizada em pedra natural para 320 rótulos",
-        "Varanda gourmet completa voltada para o pôr do sol"
-      ],
-      specs: {
-        "Código": "VLM-02",
-        "Padrão Construtivo": "Modernismo Tropical",
-        "Climatização": "Cassete Inverter + Automação",
-        "Lazer Privativo": "Piscina Raia + Gourmet + Adega",
-        "Segurança": "Monitoramento Perimetral"
-      }
-    },
-    {
-      id: "villa-basalto",
-      code: "VLM-03",
-      name: "Villa Basalto & Freijó",
-      status: "Lançamento",
-      purpose: "Lançamento",
-      category: "condominio",
-      categoryLabel: "Casa em Condomínio",
-      neighborhood: "Jardins de Imperatriz",
-      price: 7900000,
-      area: 760,
-      lot: "1.350 m²",
-      suites: 5,
-      garage: 6,
-      condo: 2100,
-      iptuAnnual: 9600,
-      img: "assets/img/residencia-04.jpg",
-      webp: "assets/img/residencia-04.webp",
-      desc: "Pátio interno brutalista em concreto ripado e brises de freijó, contornado por piscina em basalto escuro sob palmeiras.",
-      highlights: [
-        "Pátio central com microclima natural e ventilação cruzada",
-        "Raia de natação de 22 metros revestida em pedra basalto",
-        "Escritório independente com acesso reservado"
-      ],
-      specs: {
-        "Código": "VLM-03",
-        "Padrão Construtivo": "Concreto Aparente & Madeira",
-        "Climatização": "VRF Setorizado",
-        "Lazer Privativo": "Raia 22m + Pátio + Gourmet",
-        "Segurança": "Condomínio Fechado 24h"
-      }
+        "Automação residencial integral e usina solar fotovoltaica"
+      ]
     },
     {
       id: "pavilhao-cedro",
-      code: "VLM-04",
+      roman: "II",
       name: "Pavilhão Cedro & Vidro",
-      status: "Pronto",
-      purpose: "Pronto para Morar",
       category: "condominio",
-      categoryLabel: "Casa em Condomínio",
-      neighborhood: "Reserva Imperial",
+      location: "Reserva Imperial · Imperatriz – MA",
       price: 5200000,
-      area: 540,
+      area: "540 m²",
       lot: "900 m²",
-      suites: 4,
-      garage: 4,
-      condo: 1550,
-      iptuAnnual: 6800,
+      suites: "4 Suítes",
+      garage: "4 Vagas",
+      wide: true,
       img: "assets/img/residencia-02.jpg",
       webp: "assets/img/residencia-02.webp",
       desc: "Horizontalidade acolhedora em forro de cedro maciço, vidro estrutural e iluminação cênica pensada para o entardecer.",
       highlights: [
         "Varanda gourmet contínua com lareira externa e espelho d'água",
         "Suíte master com jardim privativo e banho em travertino",
-        "Condomínio fechado com quadras de tênis e segurança 24h"
-      ],
-      specs: {
-        "Código": "VLM-04",
-        "Padrão Construtivo": "Térrea Contemporânea",
-        "Climatização": "Multi-Split Inverter",
-        "Lazer Privativo": "Piscina Aquecida + Firepit",
-        "Segurança": "Condomínio Reserva Imperial"
-      }
+        "Condomínio fechado com segurança perimetral 24h"
+      ]
     },
     {
       id: "cobertura-horizonte",
-      code: "VLM-05",
+      roman: "III",
       name: "Cobertura Horizonte Sul",
-      status: "Off-Market",
-      purpose: "Lançamento",
       category: "cobertura",
-      categoryLabel: "Cobertura Duplex",
-      neighborhood: "Beira-Rio",
+      location: "Orla do Tocantins · Imperatriz – MA",
       price: 4650000,
-      area: 490,
+      area: "490 m²",
       lot: "Duplex Linear",
-      suites: 4,
-      garage: 5,
-      condo: 2650,
-      iptuAnnual: 7200,
+      suites: "4 Suítes",
+      garage: "5 Vagas",
+      wide: false,
       img: "assets/img/residencia-03.jpg",
       webp: "assets/img/residencia-03.webp",
       desc: "Terraço panorâmico em travertino bruto com lounge rebaixado, vista permanente para o rio Tocantins e elevador privativo.",
       highlights: [
         "Sky lounge com firepit a gás e paisagismo tropical elevado",
         "Elevador social com biometria e hall exclusivo",
-        "Esquadrias acústicas com vidros de controle solar"
-      ],
-      specs: {
-        "Código": "VLM-05",
-        "Padrão Construtivo": "Cobertura de Alto Padrão",
-        "Climatização": "VRF Individual",
-        "Lazer Privativo": "Terraço Sky Lounge + Spa",
-        "Segurança": "Biometria + Portaria 24h"
-      }
+        "Acústica reforçada com vidros laminados de controle solar"
+      ]
+    },
+    {
+      id: "villa-basalto",
+      roman: "IV",
+      name: "Villa Basalto & Freijó",
+      category: "condominio",
+      location: "Jardins de Imperatriz · MA",
+      price: 7900000,
+      area: "760 m²",
+      lot: "1.350 m²",
+      suites: "5 Suítes",
+      garage: "6 Vagas",
+      wide: true,
+      img: "assets/img/residencia-04.jpg",
+      webp: "assets/img/residencia-04.webp",
+      desc: "Pátio interno brutalista em concreto ripado e brises de freijó, contornado por piscina em basalto escuro sob palmeiras.",
+      highlights: [
+        "Pátio central com microclima natural e ventilação cruzada",
+        "Raia de natação de 22 metros revestida em pedra basalto",
+        "Escritório independente com acesso reservado para reuniões"
+      ]
+    },
+    {
+      id: "espelho-azul",
+      roman: "V",
+      name: "Residência Espelho Azul",
+      category: "beira-rio",
+      location: "Alto da Colina · Imperatriz – MA",
+      price: 9400000,
+      area: "840 m²",
+      lot: "1.600 m²",
+      suites: "6 Suítes",
+      garage: "8 Vagas",
+      wide: false,
+      img: "assets/img/residencia-05.jpg",
+      webp: "assets/img/residencia-05.webp",
+      desc: "Pavilhão envidraçado de pé-direito duplo com escada helicoidal escultural em travertino refletida sobre espelho d'água.",
+      highlights: [
+        "Escada escultural autoportante em pedra natural iluminada",
+        "Spa privativo com sauna úmida, sala de cinema e academia",
+        "Jardim assinado com irrigação automatizada e iluminação cenográfica"
+      ]
     }
   ];
 
-  const HERO_SLIDES = [
-    { propId: "espelho-azul", badge: "Exclusivo", loc: "Alto da Colina · Imperatriz" },
-    { propId: "mirante-do-rio", badge: "Destaque", loc: "Beira-Rio · Imperatriz" },
-    { propId: "villa-basalto", badge: "Lançamento", loc: "Jardins de Imperatriz" },
-    { propId: "cobertura-horizonte", badge: "Off-Market", loc: "Orla do Tocantins · Imperatriz" }
+  const HERO_SCENES = [
+    {
+      eyebrow: "ALTO DA COLINA · EXCLUSIVO OFF-MARKET",
+      title: "Arquitetura que <em>permanece.</em>",
+      sub: "Curadoria de residências autorais, coberturas panorâmicas e patrimônios singulares no eixo nobre de Imperatriz – MA.",
+      resId: "espelho-azul",
+      counter: "I — IV"
+    },
+    {
+      eyebrow: "BEIRA-RIO · CONCRETO & VIDRO",
+      title: "Vãos livres, luz e <em>silêncio.</em>",
+      sub: "Balanços estruturais e fachadas pensadas para dialogar com a ventilação natural e o pôr do sol do Tocantins.",
+      resId: "mirante-do-rio",
+      counter: "II — IV"
+    },
+    {
+      eyebrow: "JARDINS DE IMPERATRIZ · PAISAGEM",
+      title: "Onde abrigo encontra <em>horizonte.</em>",
+      sub: "Espelhos d'água, piscinas em borda infinita e integração absoluta entre o living e o jardim privativo.",
+      resId: "villa-basalto",
+      counter: "III — IV"
+    },
+    {
+      eyebrow: "ORLA DO TOCANTINS · INTERIORES",
+      title: "Matéria nobre <em>sem excessos.</em>",
+      sub: "Travertino romano, madeira maciça brasileira e atendimento conduzido sob sigilo patrimonial.",
+      resId: "cobertura-horizonte",
+      counter: "IV — IV"
+    }
   ];
 
   const HOTSPOTS = {
     beiral: {
-      kicker: "CONFORTO TÉRMICO & ESTRUTURA",
-      title: "Beiral em concreto aparente & luz linear",
-      desc: "Balanço estrutural de 3,2 metros com forro ripado em madeira nobre e iluminação cênica 2700K embutida, garantindo sombra constante no clima de Imperatriz.",
-      specs: [
-        "Redução de até 6°C na incidência solar direta",
-        "Concreto arquitetônico com proteção hidrofugante",
-        "Automação de cenas noturnas via aplicativo"
-      ]
+      kicker: "CONFORTO TÉRMICO · IMPERATRIZ",
+      title: "Balanço estrutural que protege a fachada do sol da tarde.",
+      desc: "Beiral monolítico em concreto aparente com forro ripado em madeira nobre e fita linear 2700K embutida, reduzindo em até 6°C o calor interno."
     },
-    living: {
-      kicker: "INTEGRAÇÃO TOTAL & ACÚSTICA",
-      title: "Living integrado em vidro piso-teto",
-      desc: "Esquadrias minimalistas de alta performance acústica e controle solar que se recolhem completamente, unindo sala de estar, jantar e varanda.",
-      specs: [
-        "Vidros laminados duplos com filtro UV 99%",
-        "Piso em travertino contínuo sem degraus",
-        "Ventilação cruzada natural o ano inteiro"
-      ]
+    vidro: {
+      kicker: "ESQUADRIAS PISO-TETO · ACÚSTICA",
+      title: "Transparência total sem abrir mão do silêncio.",
+      desc: "Vidros laminados duplos com filtro UV 99% e perfis minimalistas recolhíveis que unem sala de estar, varanda e piscina em um único plano."
     },
-    piscina: {
-      kicker: "LAZER PRIVATIVO & RESORT",
-      title: "Piscina raia de borda infinita & deck",
-      desc: "Raia de 20 metros revestida em pedra natural verde-água com aquecimento solar, prainha integrada e deck atérmico em travertino.",
-      specs: [
-        "Tratamento automatizado por ozônio (sem odor de cloro)",
-        "Deck atérmico antiderrapante para sol forte",
-        "Iluminação subaquática dimerizável"
-      ]
+    raia: {
+      kicker: "LAZER PRIVATIVO · PEDRA NATURAL",
+      title: "Raia de borda infinita com deck atérmico em travertino.",
+      desc: "Tratamento automatizado por ozônio, aquecimento solar integrado e iluminação subaquática dimerizável para o entardecer."
     },
     jardim: {
-      kicker: "PAISAGISMO & PRIVACIDADE",
-      title: "Jardim tropical com irrigação inteligente",
-      desc: "Cinturão verde com palmeiras adultas e folhagens tropicais que criam barreira visual e sonora natural em todo o perímetro do lote.",
-      specs: [
-        "Irrigação automatizada com sensor de chuva",
-        "Espécies nativas de baixa manutenção",
-        "Iluminação paisagística em LED quente"
-      ]
+      kicker: "PRIVACIDADE PERIMETRAL · PAISAGISMO",
+      title: "Cinturão verde tropical com irrigação inteligente.",
+      desc: "Palmeiras adultas e folhagens nativas que formam barreira visual natural, preservando o silêncio e o microclima da residência."
     }
   };
 
-  const NEIGHBORHOOD_META = [
-    { name: "Beira-Rio", desc: "Vista privilegiada para o rio Tocantins, orla arborizada e alta liquidez." },
-    { name: "Reserva Imperial", desc: "Condomínio horizontal consolidado com lazer clube e segurança 24h." },
-    { name: "Jardins de Imperatriz", desc: "Lotes amplos, arquitetura contemporânea e ruas silenciosas." },
-    { name: "Alto da Colina", desc: "Topografia elevada, brisa constante e privacidade absoluta." }
-  ];
+  const PILLARS = {
+    luz: {
+      tag: "ORIENTAÇÃO SOLAR & CONFORTO TÉRMICO",
+      title: "A luz como matéria estrutural.",
+      desc: "Selecionamos projetos cuja implantação privilegia ventilação cruzada, beirais profundos e insolação matinal filtrada — reduzindo carga térmica e desenhando sombras vivas ao longo do dia.",
+      specs: ["Beirais de 2,4 m a 4,0 m", "Esquadrias piso-teto termoacústicas", "Iluminação cênica 2700K"]
+    },
+    materialidade: {
+      tag: "PEDRA, MADEIRA & CONCRETO APARENTE",
+      title: "Materiais que envelhecem com nobreza.",
+      desc: "Priorizamos superfícies honestas e atemporais: travertino bruto, concreto ripado, basalto e madeiras brasileiras certificadas que dispensam modismos passageiros.",
+      specs: ["Travertino romano levigado", "Freijó e cedro maciço", "Metais escovados de alta durabilidade"]
+    },
+    proporcao: {
+      tag: "ESCALA HUMANA & FLUIDEZ DE PLANTA",
+      title: "Amplitude sem perder o acolhimento.",
+      desc: "Cada residência do acervo passa por análise de circulação, setorização íntima e relação entre pé-direito e mobiliário, garantindo conforto real no uso cotidiano.",
+      specs: ["Integração social contínua", "Ala íntima acusticamente isolada", "Circulação de serviço independente"]
+    },
+    paisagem: {
+      tag: "ENTORNO, PRIVACIDADE & HORIZONTE",
+      title: "Vistas definitivas e silêncio protegido.",
+      desc: "Avaliamos gabaritos vizinhos, topografia, arborização e recuos estratégicos para assegurar privacidade visual e valorização consistente ao longo das décadas.",
+      specs: ["Paisagismo tropical consolidado", "Recuos de privacidade absoluta", "Eixos nobres de Imperatriz – MA"]
+    }
+  };
 
-  const formatBRL = (val) =>
+  const formatBRL = (v) =>
     new Intl.NumberFormat("pt-BR", {
       style: "currency",
       currency: "BRL",
       maximumFractionDigits: 0
-    }).format(val);
+    }).format(v);
 
-  const openWhatsApp = (msg) => {
+  const openWhatsApp = (msg) =>
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-  };
 
-  const readStorage = (key) => {
+  const readSaved = () => {
     try {
-      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
-      return Array.isArray(parsed) ? parsed : [];
+      const p = JSON.parse(localStorage.getItem(STORAGE_SAVED) || "[]");
+      return Array.isArray(p) ? p : [];
     } catch {
       return [];
     }
   };
 
-  const writeStorage = (key, arr) => {
+  const writeSaved = (arr) => {
     try {
-      localStorage.setItem(key, JSON.stringify(arr));
+      localStorage.setItem(STORAGE_SAVED, JSON.stringify(arr));
     } catch {
-      // Fallback silencioso em modo privado
+      // Silencioso em modo privado
     }
   };
 
-  let favorites = readStorage(STORAGE_FAVS);
-  let compareIds = readStorage(STORAGE_CMP).slice(0, MAX_COMPARE);
-  let activeCategory = "todos";
-  let activeNeighborhood = "todos";
-  let activePurpose = "todos";
-  let activeSort = "featured";
-  let currentDossierId = null;
-  let visitMode = "Presencial";
+  let savedIds = readSaved();
+  let activeDossier = null;
 
   /* ------------------------------------------------------------------------
-     TOAST GLOBAL
+     ANIMAÇÃO 1: CORTINA ARQUITETÔNICA DE ABERTURA (0.8s)
+     ------------------------------------------------------------------------ */
+  const preloader = document.getElementById("preloader");
+  const preloaderNum = document.getElementById("preloaderNum");
+  const preloaderBar = document.getElementById("preloaderBar");
+  if (preloader) {
+    let val = 0;
+    const step = () => {
+      val = Math.min(100, val + 8);
+      if (preloaderNum) preloaderNum.textContent = String(val).padStart(3, "0");
+      if (preloaderBar) preloaderBar.style.width = `${val}%`;
+      if (val < 100) {
+        requestAnimationFrame(step);
+      } else {
+        setTimeout(() => {
+          preloader.classList.add("is-done");
+          setTimeout(() => {
+            preloader.hidden = true;
+          }, 760);
+        }, 120);
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ------------------------------------------------------------------------
+     TOAST & GERENCIADOR CENTRAL DE MODAIS (4 GEOMETRIAS)
      ------------------------------------------------------------------------ */
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
-  const showToast = (text) => {
+  const showToast = (txt) => {
     if (!toastEl) return;
-    toastEl.textContent = text;
+    toastEl.textContent = txt;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.hidden = true;
-    }, 2800);
+    }, 2600);
   };
 
-  /* ------------------------------------------------------------------------
-     GERENCIADOR CENTRAL DE MODAIS (BODY SCROLL LOCK + ESCAPE + FOCO)
-     ------------------------------------------------------------------------ */
-  const openModalStack = [];
-  let lastTriggerEl = null;
-
-  const syncBodyScrollLock = () => {
-    const mobileMenu = document.getElementById("mobileMenu");
-    const menuOpen = mobileMenu && !mobileMenu.hidden;
-    document.body.style.overflow = openModalStack.length > 0 || menuOpen ? "hidden" : "";
-  };
-
-  const openModal = (modalId) => {
-    const el = document.getElementById(modalId);
-    if (!el) return;
-    if (!openModalStack.includes(modalId)) {
-      if (openModalStack.length === 0) lastTriggerEl = document.activeElement;
-      openModalStack.push(modalId);
-    }
-    el.hidden = false;
-    syncBodyScrollLock();
-  };
-
-  const closeModal = (modalId) => {
-    const el = document.getElementById(modalId);
-    if (!el) return;
-    el.hidden = true;
-    const idx = openModalStack.indexOf(modalId);
-    if (idx !== -1) openModalStack.splice(idx, 1);
-    syncBodyScrollLock();
-    if (openModalStack.length === 0 && lastTriggerEl instanceof HTMLElement) {
-      lastTriggerEl.focus({ preventScroll: true });
-      lastTriggerEl = null;
-    }
-  };
-
-  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-    btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
-  });
-
-  document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeModal(backdrop.id);
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     HEADER SCROLL & MENU MOBILE COMPACTO
-     ------------------------------------------------------------------------ */
-  const siteHeader = document.getElementById("siteHeader");
-  const menuToggle = document.getElementById("menuToggle");
+  const modalStack = [];
+  let lastFocused = null;
   const mobileMenu = document.getElementById("mobileMenu");
   const mobileMenuBackdrop = document.getElementById("mobileMenuBackdrop");
-  const mobileMenuClose = document.getElementById("mobileMenuClose");
+  const menuToggle = document.getElementById("menuToggle");
+
+  const syncScrollLock = () => {
+    const menuOpen = mobileMenu && !mobileMenu.hidden;
+    document.body.style.overflow = modalStack.length > 0 || menuOpen ? "hidden" : "";
+  };
+
+  const openModal = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!modalStack.includes(id)) {
+      if (modalStack.length === 0) lastFocused = document.activeElement;
+      modalStack.push(id);
+    }
+    el.hidden = false;
+    syncScrollLock();
+  };
+
+  const closeModal = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = true;
+    const idx = modalStack.indexOf(id);
+    if (idx !== -1) modalStack.splice(idx, 1);
+    syncScrollLock();
+    if (modalStack.length === 0 && lastFocused instanceof HTMLElement) {
+      lastFocused.focus({ preventScroll: true });
+      lastFocused = null;
+    }
+  };
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) =>
+    btn.addEventListener("click", () => closeModal(btn.dataset.closeModal))
+  );
+  document.querySelectorAll(".modal-backdrop").forEach((bd) =>
+    bd.addEventListener("click", (e) => {
+      if (e.target === bd) closeModal(bd.id);
+    })
+  );
 
   const setMenuOpen = (open) => {
     if (!mobileMenu || !mobileMenuBackdrop || !menuToggle) return;
     mobileMenu.hidden = !open;
     mobileMenuBackdrop.hidden = !open;
     menuToggle.setAttribute("aria-expanded", String(open));
-    syncBodyScrollLock();
+    syncScrollLock();
   };
 
   menuToggle?.addEventListener("click", () => setMenuOpen(mobileMenu.hidden));
-  mobileMenuClose?.addEventListener("click", () => setMenuOpen(false));
+  document.getElementById("mobileMenuClose")?.addEventListener("click", () => setMenuOpen(false));
   mobileMenuBackdrop?.addEventListener("click", () => setMenuOpen(false));
   mobileMenu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenuOpen(false)));
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      siteHeader?.classList.toggle("is-scrolled", window.scrollY > 24);
-    },
-    { passive: true }
-  );
 
   window.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
@@ -363,681 +330,325 @@
       setMenuOpen(false);
       return;
     }
-    if (openModalStack.length > 0) {
-      closeModal(openModalStack[openModalStack.length - 1]);
-    }
+    if (modalStack.length > 0) closeModal(modalStack[modalStack.length - 1]);
   });
 
   /* ------------------------------------------------------------------------
-     HERO SLIDER + CARD LIVE + THUMBS CIRCULARES + BUSCA RÁPIDA
+     ANIMAÇÃO 2 & 4: HERO WIPE DIAGONAL (100svh INSTANTÂNEA) + THUMBS CIRCULARES
      ------------------------------------------------------------------------ */
-  const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
+  const heroPlates = Array.from(document.querySelectorAll(".hero-plate"));
   const heroThumbs = Array.from(document.querySelectorAll(".hero-thumb"));
-  const heroLiveCard = document.getElementById("heroLiveCard");
-  const heroLiveBadge = document.getElementById("heroLiveBadge");
-  const heroLiveLoc = document.getElementById("heroLiveLoc");
-  const heroLiveName = document.getElementById("heroLiveName");
-  const heroLivePrice = document.getElementById("heroLivePrice");
-  const heroLiveSpecs = document.getElementById("heroLiveSpecs");
+  const heroEyebrow = document.getElementById("heroEyebrow");
+  const heroTitle = document.getElementById("heroTitle");
+  const heroSub = document.getElementById("heroSub");
+  const heroPlateCounter = document.getElementById("heroPlateCounter");
+  const heroFeaturedLabel = document.getElementById("heroFeaturedLabel");
+  const heroOpenFeatured = document.getElementById("heroOpenFeatured");
 
-  let heroIndex = 0;
+  let heroIdx = 0;
   let heroTimer = null;
 
-  const setHeroSlide = (idx) => {
-    heroIndex = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
-    const cfg = HERO_SLIDES[heroIndex];
-    const prop = PROPERTIES.find((p) => p.id === cfg.propId) || PROPERTIES[0];
+  const setHeroPlate = (idx) => {
+    heroIdx = (idx + HERO_SCENES.length) % HERO_SCENES.length;
+    const sc = HERO_SCENES[heroIdx];
+    const res = RESIDENCES.find((r) => r.id === sc.resId) || RESIDENCES[0];
 
-    heroSlides.forEach((s, i) => s.classList.toggle("is-active", i === heroIndex));
+    heroPlates.forEach((p, i) => p.classList.toggle("is-active", i === heroIdx));
     heroThumbs.forEach((t, i) => {
-      const active = i === heroIndex;
-      t.classList.toggle("is-active", active);
-      t.setAttribute("aria-selected", String(active));
+      t.classList.toggle("is-active", i === heroIdx);
+      t.setAttribute("aria-selected", String(i === heroIdx));
     });
 
-    if (heroLiveBadge) heroLiveBadge.textContent = cfg.badge;
-    if (heroLiveLoc) heroLiveLoc.textContent = cfg.loc;
-    if (heroLiveName) heroLiveName.textContent = prop.name;
-    if (heroLivePrice) heroLivePrice.textContent = formatBRL(prop.price);
-    if (heroLiveSpecs) heroLiveSpecs.textContent = `${prop.area} m² · ${prop.suites} Suítes`;
-    if (heroLiveCard) heroLiveCard.dataset.propId = prop.id;
+    if (heroEyebrow) heroEyebrow.textContent = sc.eyebrow;
+    if (heroTitle) heroTitle.innerHTML = sc.title;
+    if (heroSub) heroSub.textContent = sc.sub;
+    if (heroPlateCounter) heroPlateCounter.textContent = sc.counter;
+    if (heroFeaturedLabel) heroFeaturedLabel.textContent = `${res.name} · ${formatBRL(res.price)}`;
+    if (heroOpenFeatured) heroOpenFeatured.dataset.resId = res.id;
   };
 
-  const restartHeroAuto = () => {
+  const resetHeroTimer = () => {
     clearInterval(heroTimer);
-    heroTimer = setInterval(() => setHeroSlide(heroIndex + 1), 6500);
+    heroTimer = setInterval(() => setHeroPlate(heroIdx + 1), 6200);
   };
 
-  heroThumbs.forEach((btn) => {
+  heroThumbs.forEach((btn) =>
     btn.addEventListener("click", () => {
-      setHeroSlide(Number(btn.dataset.slideBtn || 0));
-      restartHeroAuto();
-    });
+      setHeroPlate(Number(btn.dataset.plateBtn || 0));
+      resetHeroTimer();
+    })
+  );
+
+  heroOpenFeatured?.addEventListener("click", () => {
+    const res = RESIDENCES.find((r) => r.id === heroOpenFeatured.dataset.resId) || RESIDENCES[0];
+    openDossier(res);
   });
 
-  heroLiveCard?.addEventListener("click", () => {
-    const id = heroLiveCard.dataset.propId || PROPERTIES[0].id;
-    openDossier(id);
-  });
-
-  setHeroSlide(0);
-  restartHeroAuto();
-
-  // Busca rápida da Hero
-  const searchPurpose = document.getElementById("searchPurpose");
-  const searchCategory = document.getElementById("searchCategory");
-  const searchNeighborhood = document.getElementById("searchNeighborhood");
-  const heroSearchCount = document.getElementById("heroSearchCount");
-  const heroSearchForm = document.getElementById("heroSearchForm");
-
-  const getFilteredProperties = (
-    purpose = activePurpose,
-    category = activeCategory,
-    neighborhood = activeNeighborhood
-  ) =>
-    PROPERTIES.filter((p) => {
-      const okPurpose = purpose === "todos" || p.purpose === purpose;
-      const okCat = category === "todos" || p.category === category;
-      const okNeigh = neighborhood === "todos" || p.neighborhood === neighborhood;
-      return okPurpose && okCat && okNeigh;
-    });
-
-  const updateHeroSearchPreview = () => {
-    const count = getFilteredProperties(
-      searchPurpose?.value || "todos",
-      searchCategory?.value || "todos",
-      searchNeighborhood?.value || "todos"
-    ).length;
-    if (heroSearchCount) heroSearchCount.textContent = String(count);
-  };
-
-  [searchPurpose, searchCategory, searchNeighborhood].forEach((sel) => {
-    sel?.addEventListener("change", updateHeroSearchPreview);
-  });
-
-  heroSearchForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    activePurpose = searchPurpose?.value || "todos";
-    activeCategory = searchCategory?.value || "todos";
-    activeNeighborhood = searchNeighborhood?.value || "todos";
-    syncFilterPillsUI();
-    renderCatalog();
-    document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
-    showToast("Filtro aplicado ao catálogo de imóveis.");
-  });
+  setHeroPlate(0);
+  resetHeroTimer();
 
   /* ------------------------------------------------------------------------
-     CATÁLOGO DE IMÓVEIS + FAVORITOS + COMPARADOR
+     ANIMAÇÃO 5: RÉGUA DE PROGRESSO + HEADER ADAPTATIVO + MANIFESTO PALAVRA POR PALAVRA
      ------------------------------------------------------------------------ */
-  const propertyGrid = document.getElementById("propertyGrid");
-  const catalogEmpty = document.getElementById("catalogEmpty");
-  const catalogCount = document.getElementById("catalogCount");
-  const catalogSort = document.getElementById("catalogSort");
-  const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
-  const favCountBadge = document.getElementById("favCountBadge");
-  const compareDock = document.getElementById("compareDock");
-  const compareDockText = document.getElementById("compareDockText");
+  const siteHeader = document.getElementById("siteHeader");
+  const scrollProgressBar = document.getElementById("scrollProgressBar");
+  const manifestoSection = document.getElementById("manifesto");
+  const manifestoEl = document.getElementById("manifestoText");
+  let manifestoWords = [];
+  let manifestoInView = false;
 
-  const syncFilterPillsUI = () => {
-    filterPills.forEach((p) => p.classList.toggle("is-active", p.dataset.filter === activeCategory));
-  };
+  if (manifestoEl) {
+    manifestoEl.innerHTML = manifestoEl.textContent
+      .trim()
+      .split(/\s+/)
+      .map((w) => `<span class="manifesto-word">${w}</span>`)
+      .join(" ");
+    manifestoWords = Array.from(manifestoEl.querySelectorAll(".manifesto-word"));
+  }
 
-  const syncBadges = () => {
-    if (favCountBadge) {
-      favCountBadge.textContent = String(favorites.length);
-      favCountBadge.hidden = favorites.length === 0;
+  if (manifestoSection) {
+    new IntersectionObserver(
+      (entries) => {
+        manifestoInView = entries[0]?.isIntersecting || false;
+      },
+      { rootMargin: "120px 0px 120px 0px" }
+    ).observe(manifestoSection);
+  }
+
+  let scrollTick = false;
+  const onScroll = () => {
+    scrollTick = false;
+    const y = window.scrollY || window.pageYOffset;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    if (scrollProgressBar) {
+      scrollProgressBar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
     }
-    if (compareDock && compareDockText) {
-      compareDock.hidden = compareIds.length === 0;
-      compareDockText.textContent =
-        compareIds.length === 1
-          ? "1 imóvel selecionado (escolha mais 1 para comparar)"
-          : `${compareIds.length} imóveis prontos para comparar`;
-    }
-  };
 
-  const toggleFavorite = (id) => {
-    const prop = PROPERTIES.find((p) => p.id === id);
-    if (!prop) return;
-    if (favorites.includes(id)) {
-      favorites = favorites.filter((x) => x !== id);
-      showToast(`${prop.name} removido dos salvos.`);
-    } else {
-      favorites.push(id);
-      showToast(`${prop.name} salvo em Favoritos.`);
-    }
-    writeStorage(STORAGE_FAVS, favorites);
-    syncBadges();
-    renderCatalog();
-    if (currentDossierId === id) syncDossierButtons(id);
-  };
-
-  const toggleCompare = (id) => {
-    const prop = PROPERTIES.find((p) => p.id === id);
-    if (!prop) return;
-    if (compareIds.includes(id)) {
-      compareIds = compareIds.filter((x) => x !== id);
-      showToast(`${prop.name} removido do comparador.`);
-    } else {
-      if (compareIds.length >= MAX_COMPARE) {
-        showToast(`Limite de ${MAX_COMPARE} imóveis no comparador atingido.`);
-        return;
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", y > 24);
+      if (manifestoSection) {
+        const r = manifestoSection.getBoundingClientRect();
+        siteHeader.classList.toggle("is-light", r.top <= 66 && r.bottom >= 66);
       }
-      compareIds.push(id);
-      showToast(`${prop.name} adicionado ao comparador.`);
     }
-    writeStorage(STORAGE_CMP, compareIds);
-    syncBadges();
-    renderCatalog();
-    if (currentDossierId === id) syncDossierButtons(id);
+
+    if (manifestoInView && manifestoSection && manifestoWords.length) {
+      const r = manifestoSection.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const start = vh * 0.88;
+      const progress = Math.max(0, Math.min(1, (start - r.top) / (start + r.height * 0.25)));
+      const lit = Math.round(progress * manifestoWords.length);
+      manifestoWords.forEach((w, i) => w.classList.toggle("is-lit", i < lit));
+    }
   };
 
-  const renderCatalog = () => {
-    if (!propertyGrid) return;
-    const list = getFilteredProperties().slice();
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTick) {
+        scrollTick = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true }
+  );
+  onScroll();
 
-    if (activeSort === "price-asc") list.sort((a, b) => a.price - b.price);
-    else if (activeSort === "price-desc") list.sort((a, b) => b.price - a.price);
-    else if (activeSort === "area-desc") list.sort((a, b) => b.area - a.area);
-    else if (activeSort === "sqm-asc") list.sort((a, b) => a.price / a.area - b.price / b.area);
+  /* ------------------------------------------------------------------------
+     ANIMAÇÃO 6: GALERIA ASSIMÉTRICA + SKEW POR VELOCIDADE + SELEÇÃO PRIVADA
+     ------------------------------------------------------------------------ */
+  const galleryTrack = document.getElementById("galleryTrack");
+  const galleryStatus = document.getElementById("galleryStatus");
+  const savedCount = document.getElementById("savedCount");
+  const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
 
-    if (catalogCount) {
-      catalogCount.textContent =
-        list.length === 1 ? "Exibindo 1 imóvel exclusivo" : `Exibindo ${list.length} imóveis exclusivos`;
+  const syncSavedBadge = () => {
+    if (savedCount) savedCount.textContent = String(savedIds.length);
+  };
+
+  const toggleSaved = (id) => {
+    const res = RESIDENCES.find((r) => r.id === id);
+    if (!res) return;
+    if (savedIds.includes(id)) {
+      savedIds = savedIds.filter((x) => x !== id);
+      showToast(`${res.name} removida da seleção.`);
+    } else {
+      savedIds.push(id);
+      showToast(`${res.name} adicionada à Seleção Privada.`);
     }
+    writeSaved(savedIds);
+    syncSavedBadge();
+    renderGallery(currentCategory);
+    if (activeDossier && activeDossier.id === id) syncDossierSaveBtn(id);
+  };
 
-    if (catalogEmpty) catalogEmpty.hidden = list.length > 0;
+  let currentCategory = "todas";
 
-    propertyGrid.innerHTML = list
-      .map((p) => {
-        const isFav = favorites.includes(p.id);
-        const isCmp = compareIds.includes(p.id);
-        const sqm = Math.round(p.price / p.area);
+  const renderGallery = (cat = "todas") => {
+    currentCategory = cat;
+    if (!galleryTrack) return;
+    const list = cat === "todas" ? RESIDENCES : RESIDENCES.filter((r) => r.category === cat);
+
+    galleryTrack.innerHTML = list
+      .map((res) => {
+        const isSaved = savedIds.includes(res.id);
         return `
-          <article class="property-card">
-            <div class="property-media">
+          <article class="residence-card ${res.wide ? "is-wide" : ""}">
+            <div class="residence-media" data-open-id="${res.id}">
               <picture>
-                <source srcset="${p.webp}" type="image/webp" />
-                <img src="${p.img}" alt="${p.name} — ${p.neighborhood}" loading="lazy" decoding="async" />
+                <source srcset="${res.webp}" type="image/webp" />
+                <img src="${res.img}" alt="${res.name} — ${res.location}" loading="lazy" decoding="async" />
               </picture>
-              <span class="property-status">${p.status}</span>
-              <div class="property-quick-btns">
-                <button type="button" class="card-action-btn ${isFav ? "is-active" : ""}" data-fav="${p.id}" aria-label="Salvar ${p.name}" title="Salvar nos favoritos">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.9"><path d="M12 20.5s-7.5-4.8-9.2-9.2C1.6 8.2 3.6 5 7 5c1.9 0 3.4 1 5 2.7C13.6 6 15.1 5 17 5c3.4 0 5.4 3.2 4.2 6.3-1.7 4.4-9.2 9.2-9.2 9.2z"/></svg>
-                </button>
-                <button type="button" class="card-action-btn ${isCmp ? "is-active" : ""}" data-cmp="${p.id}" aria-label="Comparar ${p.name}" title="Comparar imóvel">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
-                </button>
-              </div>
+              <span class="residence-roman">${res.roman}</span>
+              <button type="button" class="residence-save-btn ${isSaved ? "is-saved" : ""}" data-save-id="${res.id}" aria-label="Salvar ${res.name}">
+                ${isSaved ? "&#9829;" : "&#9825;"}
+              </button>
             </div>
-            <div class="property-body">
-              <span class="property-loc">${p.neighborhood} · ${p.categoryLabel}</span>
-              <h3 class="property-title">${p.name}</h3>
-              <div class="property-price-row">
-                <strong class="property-price">${formatBRL(p.price)}</strong>
-                <span class="property-sqm">${formatBRL(sqm)}/m²</span>
+            <div class="residence-meta">
+              <div class="residence-top-row">
+                <h3 class="residence-name" data-open-id="${res.id}">${res.name}</h3>
+                <span class="residence-price">${formatBRL(res.price)}</span>
               </div>
-              <div class="property-specs">
-                <span>${p.area} m²</span>
-                <span>${p.suites} Suítes</span>
-                <span>${p.garage} Vagas</span>
-              </div>
-              <div class="property-foot">
-                <button type="button" class="btn-gold" data-open-dossier="${p.id}">Ver Dossiê</button>
-                <button type="button" class="btn-outline" data-quick-visit="${p.id}">Visitar</button>
-              </div>
+              <p class="residence-specs-line">${res.location} · ${res.area} · ${res.suites}</p>
+              <button type="button" class="residence-cta" data-open-id="${res.id}">Abrir Dossiê</button>
             </div>
           </article>
         `;
       })
       .join("");
 
-    propertyGrid.querySelectorAll("[data-fav]").forEach((b) =>
-      b.addEventListener("click", () => toggleFavorite(b.dataset.fav))
+    if (galleryStatus) {
+      galleryStatus.textContent =
+        list.length === 1 ? "Exibindo 1 residência exclusiva" : `Exibindo ${list.length} residências exclusivas`;
+    }
+
+    galleryTrack.querySelectorAll("[data-save-id]").forEach((btn) =>
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleSaved(btn.dataset.saveId);
+      })
     );
-    propertyGrid.querySelectorAll("[data-cmp]").forEach((b) =>
-      b.addEventListener("click", () => toggleCompare(b.dataset.cmp))
-    );
-    propertyGrid.querySelectorAll("[data-open-dossier]").forEach((b) =>
-      b.addEventListener("click", () => openDossier(b.dataset.openDossier))
-    );
-    propertyGrid.querySelectorAll("[data-quick-visit]").forEach((b) =>
-      b.addEventListener("click", () => openVisitModal(b.dataset.quickVisit))
+    galleryTrack.querySelectorAll("[data-open-id]").forEach((el) =>
+      el.addEventListener("click", () => {
+        if (galleryTrack.dataset.moved === "1") return;
+        const found = RESIDENCES.find((r) => r.id === el.dataset.openId);
+        if (found) openDossier(found);
+      })
     );
   };
 
-  filterPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      activeCategory = pill.dataset.filter || "todos";
-      activeNeighborhood = "todos";
-      activePurpose = "todos";
-      if (searchCategory) searchCategory.value = activeCategory;
-      if (searchNeighborhood) searchNeighborhood.value = "todos";
-      if (searchPurpose) searchPurpose.value = "todos";
-      updateHeroSearchPreview();
-      syncFilterPillsUI();
-      renderCatalog();
-    });
-  });
+  filterPills.forEach((p) =>
+    p.addEventListener("click", () => {
+      filterPills.forEach((x) => x.classList.remove("is-active"));
+      p.classList.add("is-active");
+      renderGallery(p.dataset.filter || "todas");
+      galleryTrack?.scrollTo({ left: 0, behavior: "smooth" });
+    })
+  );
 
-  catalogSort?.addEventListener("change", () => {
-    activeSort = catalogSort.value;
-    renderCatalog();
-  });
+  document.getElementById("galleryPrev")?.addEventListener("click", () =>
+    galleryTrack?.scrollBy({ left: -420, behavior: "smooth" })
+  );
+  document.getElementById("galleryNext")?.addEventListener("click", () =>
+    galleryTrack?.scrollBy({ left: 420, behavior: "smooth" })
+  );
 
-  document.getElementById("resetFiltersBtn")?.addEventListener("click", () => {
-    activeCategory = "todos";
-    activeNeighborhood = "todos";
-    activePurpose = "todos";
-    if (searchCategory) searchCategory.value = "todos";
-    if (searchNeighborhood) searchNeighborhood.value = "todos";
-    if (searchPurpose) searchPurpose.value = "todos";
-    updateHeroSearchPreview();
-    syncFilterPillsUI();
-    renderCatalog();
-    showToast("Todos os filtros foram limpos.");
-  });
+  // Drag + skew sutil de velocidade na galeria horizontal
+  if (galleryTrack) {
+    let down = false;
+    let startX = 0;
+    let startScroll = 0;
+    let lastScroll = 0;
+    let skewReset = null;
 
-  /* ------------------------------------------------------------------------
-     MODAL 1: DOSSIÊ COMPLETO DO IMÓVEL (COM ABAS)
-     ------------------------------------------------------------------------ */
-  const dossierTabs = Array.from(document.querySelectorAll(".dossier-tab"));
-  const dtabOverview = document.getElementById("dtabOverview");
-  const dtabSpecs = document.getElementById("dtabSpecs");
-  const dtabCosts = document.getElementById("dtabCosts");
-  const dossierFavBtn = document.getElementById("dossierFavBtn");
-  const dossierCmpBtn = document.getElementById("dossierCmpBtn");
-
-  const setDossierTab = (tabName) => {
-    dossierTabs.forEach((t) => {
-      const active = t.dataset.dtab === tabName;
-      t.classList.toggle("is-active", active);
-      t.setAttribute("aria-selected", String(active));
-    });
-    if (dtabOverview) dtabOverview.hidden = tabName !== "overview";
-    if (dtabSpecs) dtabSpecs.hidden = tabName !== "specs";
-    if (dtabCosts) dtabCosts.hidden = tabName !== "costs";
-  };
-
-  dossierTabs.forEach((t) => t.addEventListener("click", () => setDossierTab(t.dataset.dtab)));
-
-  const syncDossierButtons = (id) => {
-    if (dossierFavBtn) {
-      const fav = favorites.includes(id);
-      dossierFavBtn.classList.toggle("is-active", fav);
-      dossierFavBtn.textContent = fav ? "Salvo ♥" : "Salvar";
-    }
-    if (dossierCmpBtn) {
-      const cmp = compareIds.includes(id);
-      dossierCmpBtn.classList.toggle("is-active", cmp);
-      dossierCmpBtn.textContent = cmp ? "No Comparador" : "Comparar";
-    }
-  };
-
-  const openDossier = (id) => {
-    const p = PROPERTIES.find((x) => x.id === id);
-    if (!p) return;
-    currentDossierId = p.id;
-    const sqm = Math.round(p.price / p.area);
-
-    const webp = document.getElementById("dossierWebp");
-    const img = document.getElementById("dossierImg");
-    if (webp) webp.srcset = p.webp;
-    if (img) {
-      img.src = p.img;
-      img.alt = p.name;
-    }
-    document.getElementById("dossierStatus").textContent = `${p.status} · ${p.code}`;
-    document.getElementById("dossierLocation").textContent = `${p.neighborhood} · Imperatriz – MA`;
-    document.getElementById("dossierTitle").textContent = p.name;
-    document.getElementById("dossierPrice").textContent = formatBRL(p.price);
-    document.getElementById("dossierSqm").textContent = `${formatBRL(sqm)} / m²`;
-    document.getElementById("dossierDesc").textContent = p.desc;
-
-    document.getElementById("dossierKpis").innerHTML = `
-      <div><dt>Área Privativa</dt><dd>${p.area} m²</dd></div>
-      <div><dt>Terreno / Tipologia</dt><dd>${p.lot}</dd></div>
-      <div><dt>Suítes</dt><dd>${p.suites} Suítes</dd></div>
-      <div><dt>Garagem</dt><dd>${p.garage} Vagas</dd></div>
-    `;
-    document.getElementById("dossierHighlights").innerHTML = p.highlights.map((h) => `<li>${h}</li>`).join("");
-    document.getElementById("dossierSpecsList").innerHTML = Object.entries(p.specs)
-      .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
-      .join("");
-    document.getElementById("dossierCostsList").innerHTML = `
-      <div><dt>Valor de Venda</dt><dd>${formatBRL(p.price)}</dd></div>
-      <div><dt>Valor por m²</dt><dd>${formatBRL(sqm)} / m²</dd></div>
-      <div><dt>Condomínio mensal estimado</dt><dd>${formatBRL(p.condo)}</dd></div>
-      <div><dt>IPTU anual estimado</dt><dd>${formatBRL(p.iptuAnnual)}</dd></div>
-    `;
-
-    syncDossierButtons(p.id);
-    setDossierTab("overview");
-    openModal("dossierModal");
-  };
-
-  dossierFavBtn?.addEventListener("click", () => currentDossierId && toggleFavorite(currentDossierId));
-  dossierCmpBtn?.addEventListener("click", () => currentDossierId && toggleCompare(currentDossierId));
-
-  document.getElementById("dossierVisitBtn")?.addEventListener("click", () => {
-    const id = currentDossierId;
-    closeModal("dossierModal");
-    openVisitModal(id);
-  });
-
-  document.getElementById("dossierSimBtn")?.addEventListener("click", () => {
-    const prop = PROPERTIES.find((p) => p.id === currentDossierId);
-    if (prop) loadPropertyInSimulator(prop);
-    closeModal("dossierModal");
-    requestAnimationFrame(() => {
-      document.getElementById("simulador")?.scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     MODAL 2: COMPARADOR LADO A LADO
-     ------------------------------------------------------------------------ */
-  const openCompareModal = () => {
-    if (compareIds.length < 2) {
-      showToast("Selecione pelo menos 2 imóveis para comparar lado a lado.");
-      return;
-    }
-    const items = compareIds.map((id) => PROPERTIES.find((p) => p.id === id)).filter(Boolean);
-    const minSqm = Math.min(...items.map((p) => p.price / p.area));
-
-    const wrap = document.getElementById("compareTableWrap");
-    if (!wrap) return;
-
-    wrap.innerHTML = `
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Critério</th>
-            ${items
-              .map(
-                (p) => `
-              <td>
-                <div class="compare-prop-head">
-                  <img src="${p.img}" alt="${p.name}" />
-                  <strong>${p.name}</strong>
-                  <span style="font-size:0.75rem;color:var(--gold)">${p.neighborhood}</span>
-                </div>
-              </td>
-            `
-              )
-              .join("")}
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th>Valor Total</th>${items.map((p) => `<td><strong>${formatBRL(p.price)}</strong></td>`).join("")}</tr>
-          <tr><th>Valor / m²</th>${items
-            .map((p) => {
-              const sqm = p.price / p.area;
-              const best = Math.abs(sqm - minSqm) < 1;
-              return `<td>${formatBRL(Math.round(sqm))}/m²${best ? '<span class="best-sqm-pill">Melhor m²</span>' : ""}</td>`;
-            })
-            .join("")}</tr>
-          <tr><th>Área Privativa</th>${items.map((p) => `<td>${p.area} m²</td>`).join("")}</tr>
-          <tr><th>Suítes / Vagas</th>${items.map((p) => `<td>${p.suites} Suítes · ${p.garage} Vagas</td>`).join("")}</tr>
-          <tr><th>Condomínio</th>${items.map((p) => `<td>${formatBRL(p.condo)}/mês</td>`).join("")}</tr>
-          <tr><th>Ação</th>${items
-            .map(
-              (p) => `<td><button type="button" class="btn-gold" style="width:100%;min-height:38px;padding:6px 10px;font-size:0.72rem" data-cmp-visit="${p.id}">Agendar Visita</button></td>`
-            )
-            .join("")}</tr>
-        </tbody>
-      </table>
-    `;
-
-    wrap.querySelectorAll("[data-cmp-visit]").forEach((b) => {
-      b.addEventListener("click", () => {
-        closeModal("compareModal");
-        openVisitModal(b.dataset.cmpVisit);
+    galleryTrack.addEventListener("scroll", () => {
+      const delta = galleryTrack.scrollLeft - lastScroll;
+      lastScroll = galleryTrack.scrollLeft;
+      const skew = Math.max(-3, Math.min(3, delta * 0.08));
+      galleryTrack.querySelectorAll(".residence-card").forEach((c) => {
+        c.style.transform = `skewX(${skew}deg)`;
       });
+      clearTimeout(skewReset);
+      skewReset = setTimeout(() => {
+        galleryTrack.querySelectorAll(".residence-card").forEach((c) => {
+          c.style.transform = "";
+        });
+      }, 110);
+    }, { passive: true });
+
+    galleryTrack.addEventListener("mousedown", (e) => {
+      down = true;
+      galleryTrack.dataset.moved = "0";
+      galleryTrack.classList.add("is-dragging");
+      startX = e.pageX - galleryTrack.offsetLeft;
+      startScroll = galleryTrack.scrollLeft;
     });
 
-    openModal("compareModal");
-  };
+    const endDrag = () => {
+      down = false;
+      galleryTrack.classList.remove("is-dragging");
+      setTimeout(() => {
+        galleryTrack.dataset.moved = "0";
+      }, 60);
+    };
 
-  document.getElementById("openCompareBtn")?.addEventListener("click", openCompareModal);
-  document.getElementById("compareClearBtn")?.addEventListener("click", () => {
-    compareIds = [];
-    writeStorage(STORAGE_CMP, compareIds);
-    syncBadges();
-    renderCatalog();
-    showToast("Comparador limpo.");
-  });
+    window.addEventListener("mouseup", endDrag);
+    galleryTrack.addEventListener("mouseleave", endDrag);
+    galleryTrack.addEventListener("mousemove", (e) => {
+      if (!down) return;
+      const walk = e.pageX - galleryTrack.offsetLeft - startX;
+      if (Math.abs(walk) > 6) galleryTrack.dataset.moved = "1";
+      galleryTrack.scrollLeft = startScroll - walk * 1.15;
+    });
+  }
 
   /* ------------------------------------------------------------------------
-     MODAL 3: AGENDAR VISITA PRIVADA
+     ANIMAÇÃO 7: CORTINA INTERATIVA DIA <-> CREPÚSCULO + HOTSPOTS
      ------------------------------------------------------------------------ */
-  const visitProperty = document.getElementById("visitProperty");
-  const visitDate = document.getElementById("visitDate");
-  const visitForm = document.getElementById("visitForm");
+  const curtainRange = document.getElementById("curtainRange");
+  const curtainBefore = document.getElementById("curtainBefore");
+  const curtainDivider = document.getElementById("curtainDivider");
 
-  if (visitProperty) {
-    visitProperty.innerHTML =
-      `<option value="Curadoria Geral (Indicação VALMORA)">Quero recomendação personalizada</option>` +
-      PROPERTIES.map((p) => `<option value="${p.id}">${p.name} (${p.neighborhood})</option>`).join("");
-  }
+  const updateCurtain = (pct) => {
+    if (curtainBefore) curtainBefore.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    if (curtainDivider) curtainDivider.style.left = `${pct}%`;
+  };
 
-  if (visitDate) {
-    const today = new Date().toISOString().split("T")[0];
-    visitDate.min = today;
-    visitDate.value = today;
-  }
+  curtainRange?.addEventListener("input", () => updateCurtain(Number(curtainRange.value)));
+  updateCurtain(64);
 
-  document.querySelectorAll("[data-visit-mode]").forEach((btn) => {
+  document.querySelectorAll("[data-hs]").forEach((btn) =>
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-visit-mode]").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      visitMode = btn.dataset.visitMode || "Presencial";
-    });
-  });
-
-  const openVisitModal = (propId = null) => {
-    if (visitProperty && propId) visitProperty.value = propId;
-    openModal("visitModal");
-  };
-
-  document.getElementById("openVisitTopBtn")?.addEventListener("click", () => openVisitModal());
-  document.getElementById("heroVisitBtn")?.addEventListener("click", () => openVisitModal());
-  document.getElementById("tourVisitBtn")?.addEventListener("click", () => openVisitModal("villa-basalto"));
-  document.getElementById("emptyVisitBtn")?.addEventListener("click", () => openVisitModal());
-  document.getElementById("mobileMenuVisit")?.addEventListener("click", () => {
-    setMenuOpen(false);
-    openVisitModal();
-  });
-
-  visitForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("visitName")?.value.trim();
-    const dateVal = visitDate?.value || "";
-    const shift = document.getElementById("visitShift")?.value || "";
-    const selectedProp = PROPERTIES.find((p) => p.id === visitProperty?.value);
-    const propLabel = selectedProp ? `${selectedProp.name} (${selectedProp.code})` : "Curadoria Personalizada";
-
-    if (!name) {
-      showToast("Informe seu nome para agendar a visita.");
-      document.getElementById("visitName")?.focus();
-      return;
-    }
-
-    const msg =
-      `Olá, VALMORA! Sou ${name} e gostaria de agendar uma visita (${visitMode}):\n` +
-      `• Imóvel: ${propLabel}\n` +
-      `• Data: ${dateVal.split("-").reverse().join("/")}\n` +
-      `• Turno: ${shift}`;
-    closeModal("visitModal");
-    showToast("Abrindo confirmação no WhatsApp...");
-    openWhatsApp(msg);
-  });
+      const data = HOTSPOTS[btn.dataset.hs];
+      if (!data) return;
+      document.querySelectorAll("[data-hs]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      document.getElementById("hsKicker").textContent = data.kicker;
+      document.getElementById("hsTitle").textContent = data.title;
+      document.getElementById("hsDesc").textContent = data.desc;
+    })
+  );
 
   /* ------------------------------------------------------------------------
-     MODAL 4: MEUS FAVORITOS (DRAWER)
+     PILARES ARQUITETÔNICOS
      ------------------------------------------------------------------------ */
-  const renderFavoritesDrawer = () => {
-    const listEl = document.getElementById("favoritesList");
-    const footerEl = document.getElementById("favoritesFooter");
-    if (!listEl || !footerEl) return;
-
-    const saved = favorites.map((id) => PROPERTIES.find((p) => p.id === id)).filter(Boolean);
-    footerEl.hidden = saved.length === 0;
-
-    if (saved.length === 0) {
-      listEl.innerHTML = `<p style="color:var(--ink-muted);font-size:0.9rem;">Você ainda não salvou nenhum imóvel. Toque no coração nos cards para montar sua lista particular.</p>`;
-      return;
-    }
-
-    listEl.innerHTML = saved
-      .map(
-        (p) => `
-        <div class="fav-item">
-          <img src="${p.img}" alt="${p.name}" />
-          <div>
-            <span class="fav-item-title">${p.name}</span>
-            <span class="fav-item-price">${formatBRL(p.price)} · ${p.area} m²</span>
-          </div>
-          <button type="button" class="fav-remove-btn" data-remove-fav="${p.id}" aria-label="Remover ${p.name}">&times;</button>
-        </div>
-      `
-      )
-      .join("");
-
-    listEl.querySelectorAll("[data-remove-fav]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        toggleFavorite(btn.dataset.removeFav);
-        renderFavoritesDrawer();
+  document.querySelectorAll(".pillar-tab").forEach((tab) =>
+    tab.addEventListener("click", () => {
+      const data = PILLARS[tab.dataset.pillar];
+      if (!data) return;
+      document.querySelectorAll(".pillar-tab").forEach((t) => {
+        t.classList.toggle("is-active", t === tab);
+        t.setAttribute("aria-selected", String(t === tab));
       });
-    });
-  };
-
-  document.getElementById("openFavoritesBtn")?.addEventListener("click", () => {
-    renderFavoritesDrawer();
-    openModal("favoritesModal");
-  });
-
-  document.getElementById("favCompareAllBtn")?.addEventListener("click", () => {
-    if (favorites.length < 2) {
-      showToast("Salve pelo menos 2 imóveis para comparar.");
-      return;
-    }
-    compareIds = favorites.slice(0, MAX_COMPARE);
-    writeStorage(STORAGE_CMP, compareIds);
-    syncBadges();
-    renderCatalog();
-    closeModal("favoritesModal");
-    openCompareModal();
-  });
-
-  document.getElementById("favSendWaBtn")?.addEventListener("click", () => {
-    const saved = favorites.map((id) => PROPERTIES.find((p) => p.id === id)).filter(Boolean);
-    if (!saved.length) return;
-    const lines = saved.map((p) => `• ${p.name} (${p.neighborhood}) — ${formatBRL(p.price)}`).join("\n");
-    openWhatsApp(`Olá, VALMORA! Separei estes imóveis favoritos no site e gostaria de receber mais detalhes:\n${lines}`);
-  });
+      document.getElementById("pillarTag").textContent = data.tag;
+      document.getElementById("pillarTitle").textContent = data.title;
+      document.getElementById("pillarDesc").textContent = data.desc;
+      document.getElementById("pillarSpecs").innerHTML = data.specs.map((s) => `<span>${s}</span>`).join("");
+    })
+  );
 
   /* ------------------------------------------------------------------------
-     MODAL 5: AVALIAR / ANUNCIAR MEU IMÓVEL & MODAL 6: LGPD
-     ------------------------------------------------------------------------ */
-  const openEvaluate = () => openModal("evaluateModal");
-  document.getElementById("openEvaluateTopBtn")?.addEventListener("click", openEvaluate);
-  document.getElementById("openEvaluateBannerBtn")?.addEventListener("click", openEvaluate);
-  document.getElementById("footerEvaluateBtn")?.addEventListener("click", openEvaluate);
-  document.getElementById("mobileMenuEvaluate")?.addEventListener("click", () => {
-    setMenuOpen(false);
-    openEvaluate();
-  });
-
-  document.getElementById("evaluateForm")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const type = document.getElementById("evalType")?.value || "";
-    const area = document.getElementById("evalArea")?.value || "Não informada";
-    const neighborhood = document.getElementById("evalNeighborhood")?.value.trim();
-    const owner = document.getElementById("evalOwnerName")?.value.trim();
-
-    if (!neighborhood || !owner) {
-      showToast("Preencha o bairro e seu nome para solicitar a avaliação.");
-      return;
-    }
-
-    const msg =
-      `Olá, VALMORA! Sou ${owner} e gostaria de solicitar uma avaliação privativa do meu imóvel:\n` +
-      `• Tipo: ${type}\n` +
-      `• Bairro/Condomínio: ${neighborhood}\n` +
-      `• Área aproximada: ${area} m²`;
-    closeModal("evaluateModal");
-    showToast("Direcionando para a equipe de captação...");
-    openWhatsApp(msg);
-  });
-
-  document.getElementById("lgpdOpenBtn")?.addEventListener("click", () => openModal("lgpdModal"));
-
-  /* ------------------------------------------------------------------------
-     TOUR INTERATIVO COM HOTSPOTS
-     ------------------------------------------------------------------------ */
-  const setHotspot = (key) => {
-    const data = HOTSPOTS[key];
-    if (!data) return;
-    document.querySelectorAll("[data-hotspot]").forEach((el) => {
-      const active = el.dataset.hotspot === key;
-      el.classList.toggle("is-active", active);
-      if (el.getAttribute("role") === "tab") el.setAttribute("aria-selected", String(active));
-    });
-    document.getElementById("tourKicker").textContent = data.kicker;
-    document.getElementById("tourTitle").textContent = data.title;
-    document.getElementById("tourDesc").textContent = data.desc;
-    document.getElementById("tourSpecs").innerHTML = data.specs.map((s) => `<li>${s}</li>`).join("");
-  };
-
-  document.querySelectorAll("[data-hotspot]").forEach((el) => {
-    el.addEventListener("click", () => setHotspot(el.dataset.hotspot));
-  });
-
-  /* ------------------------------------------------------------------------
-     BAIRROS NOBRES DE IMPERATRIZ (R$/m² CALCULADO DO CATÁLOGO)
-     ------------------------------------------------------------------------ */
-  const neighborhoodGrid = document.getElementById("neighborhoodGrid");
-  if (neighborhoodGrid) {
-    neighborhoodGrid.innerHTML = NEIGHBORHOOD_META.map((n) => {
-      const props = PROPERTIES.filter((p) => p.neighborhood === n.name);
-      const avgSqm = props.length
-        ? Math.round(props.reduce((acc, p) => acc + p.price / p.area, 0) / props.length)
-        : 9200;
-      return `
-        <button type="button" class="neighborhood-card" data-jump-neighborhood="${n.name}">
-          <div class="neighborhood-top">
-            <h3 class="neighborhood-name">${n.name}</h3>
-            <span class="neighborhood-count">${props.length} ${props.length === 1 ? "imóvel" : "imóveis"}</span>
-          </div>
-          <p class="neighborhood-desc">${n.desc}</p>
-          <div class="neighborhood-foot">
-            <span class="neighborhood-sqm">Média ${formatBRL(avgSqm)}/m²</span>
-            <span class="neighborhood-cta">Ver imóveis &#8594;</span>
-          </div>
-        </button>
-      `;
-    }).join("");
-
-    neighborhoodGrid.querySelectorAll("[data-jump-neighborhood]").forEach((card) => {
-      card.addEventListener("click", () => {
-        activeNeighborhood = card.dataset.jumpNeighborhood || "todos";
-        activeCategory = "todos";
-        activePurpose = "todos";
-        if (searchNeighborhood) searchNeighborhood.value = activeNeighborhood;
-        if (searchCategory) searchCategory.value = "todos";
-        if (searchPurpose) searchPurpose.value = "todos";
-        updateHeroSearchPreview();
-        syncFilterPillsUI();
-        renderCatalog();
-        document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
-        showToast(`Exibindo imóveis em ${activeNeighborhood}.`);
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     SIMULADOR SAC / PRICE
+     SIMULADOR PRIVADO SAC / PRICE
      ------------------------------------------------------------------------ */
   const simPresets = document.getElementById("simPresets");
   const simValue = document.getElementById("simValue");
@@ -1045,27 +656,27 @@
   const simYears = document.getElementById("simYears");
   const simRate = document.getElementById("simRate");
   let simSystem = "SAC";
-  let simRefTitle = "Casa Mirante do Rio";
+  let simRef = "Casa Mirante do Rio";
 
-  const calculateSim = () => {
+  const calcSim = () => {
     const val = Number(simValue?.value || 6800000);
     const downPct = Number(simDown?.value || 30);
     const years = Number(simYears?.value || 25);
-    const annual = Number(simRate?.value || 10.2);
+    const rate = Number(simRate?.value || 10.4);
 
     const downVal = val * (downPct / 100);
     const financed = val - downVal;
     const months = years * 12;
-    const monthly = Math.pow(1 + annual / 100, 1 / 12) - 1;
+    const mRate = Math.pow(1 + rate / 100, 1 / 12) - 1;
 
     let first = 0;
     let last = 0;
     if (simSystem === "SAC") {
       const amort = financed / months;
-      first = amort + financed * monthly;
-      last = amort + amort * monthly;
+      first = amort + financed * mRate;
+      last = amort + amort * mRate;
     } else {
-      const f = (monthly * Math.pow(1 + monthly, months)) / (Math.pow(1 + monthly, months) - 1);
+      const f = (mRate * Math.pow(1 + mRate, months)) / (Math.pow(1 + mRate, months) - 1);
       first = financed * f;
       last = first;
     }
@@ -1074,118 +685,287 @@
     document.getElementById("simDownPctOut").textContent = `${downPct}%`;
     document.getElementById("simDownOut").textContent = formatBRL(downVal);
     document.getElementById("simYearsOut").textContent = `${years} anos (${months} meses)`;
-    document.getElementById("simRateOut").textContent = `${annual.toFixed(1).replace(".", ",")}% a.a.`;
-    document.getElementById("simSelectedName").textContent = `Referência: ${simRefTitle}`;
+    document.getElementById("simRateOut").textContent = `${rate.toFixed(1).replace(".", ",")}% a.a.`;
+    document.getElementById("simSelectedName").textContent = `Referência: ${simRef}`;
     document.getElementById("simFirstLabel").textContent =
       simSystem === "SAC" ? "Primeira parcela estimada (SAC)" : "Parcela fixa estimada (Price)";
     document.getElementById("simFirstOut").textContent = formatBRL(first);
     document.getElementById("simLastOut").textContent = formatBRL(last);
     document.getElementById("simFinancedOut").textContent = formatBRL(financed);
-    document.getElementById("simIncomeOut").textContent = formatBRL(first / 0.3);
-
+    document.getElementById("simSummaryDownOut").textContent = formatBRL(downVal);
     return { val, downPct, downVal, financed, years, first };
   };
 
-  const loadPropertyInSimulator = (prop) => {
-    if (simValue) simValue.value = String(prop.price);
-    simRefTitle = prop.name;
-    simPresets?.querySelectorAll(".sim-preset-btn").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.id === prop.id);
-    });
-    calculateSim();
-  };
-
   if (simPresets) {
-    simPresets.innerHTML = PROPERTIES.map(
-      (p) =>
-        `<button type="button" class="sim-preset-btn ${p.id === "mirante-do-rio" ? "is-active" : ""}" data-id="${p.id}">${p.name} · ${formatBRL(p.price)}</button>`
+    simPresets.innerHTML = RESIDENCES.map(
+      (r, i) =>
+        `<button type="button" class="sim-preset-btn ${i === 0 ? "is-active" : ""}" data-price="${r.price}" data-name="${r.name}">${r.roman} · ${r.name}</button>`
     ).join("");
-    simPresets.querySelectorAll(".sim-preset-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const found = PROPERTIES.find((p) => p.id === btn.dataset.id);
-        if (found) loadPropertyInSimulator(found);
-      });
-    });
+    simPresets.querySelectorAll(".sim-preset-btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        simPresets.querySelectorAll(".sim-preset-btn").forEach((x) => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        if (simValue) simValue.value = b.dataset.price;
+        simRef = b.dataset.name || "Valor personalizado";
+        calcSim();
+      })
+    );
   }
 
-  [simValue, simDown, simYears, simRate].forEach((inp) => {
-    inp?.addEventListener("input", () => {
-      if (inp === simValue) {
-        const match = PROPERTIES.find((p) => p.price === Number(simValue.value));
-        simRefTitle = match ? match.name : "Valor personalizado";
-        simPresets?.querySelectorAll(".sim-preset-btn").forEach((b) => {
-          b.classList.toggle("is-active", match && b.dataset.id === match.id);
-        });
-      }
-      calculateSim();
-    });
-  });
-
-  document.querySelectorAll(".sim-toggle-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".sim-toggle-btn").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      simSystem = btn.dataset.system || "SAC";
-      calculateSim();
-    });
-  });
+  [simValue, simDown, simYears, simRate].forEach((inp) => inp?.addEventListener("input", calcSim));
+  document.querySelectorAll(".sim-toggle-btn").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".sim-toggle-btn").forEach((x) => x.classList.remove("is-active"));
+      b.classList.add("is-active");
+      simSystem = b.dataset.system || "SAC";
+      calcSim();
+    })
+  );
 
   document.getElementById("simSendWhatsApp")?.addEventListener("click", () => {
-    const s = calculateSim();
+    const s = calcSim();
     openWhatsApp(
-      `Olá, VALMORA! Fiz uma simulação de financiamento no site:\n` +
-        `• Imóvel: ${simRefTitle}\n` +
-        `• Valor: ${formatBRL(s.val)} | Entrada (${s.downPct}%): ${formatBRL(s.downVal)}\n` +
-        `• Financiado: ${formatBRL(s.financed)} em ${s.years} anos (${simSystem})\n` +
-        `• Parcela inicial estimada: ${formatBRL(s.first)}`
+      `Olá, Eduardo! Fiz uma simulação no site da VALMORA:\n• Referência: ${simRef}\n• Valor: ${formatBRL(s.val)}\n• Entrada (${s.downPct}%): ${formatBRL(s.downVal)}\n• Financiado: ${formatBRL(s.financed)} em ${s.years} anos (${simSystem})\n• Parcela inicial: ${formatBRL(s.first)}`
     );
   });
 
   /* ------------------------------------------------------------------------
-     ANIMAÇÕES LEVES (INTERSECTION OBSERVER REVEAL + CONTADORES KPI)
+     MODAIS: A (SPLIT DOSSIÊ), B (VERTICAL VISITA), C (LATERAL SELEÇÃO), D (DIAGONAL)
      ------------------------------------------------------------------------ */
-  const revealObserver = new IntersectionObserver(
+  const dossierSaveBtn = document.getElementById("dossierSaveBtn");
+  const syncDossierSaveBtn = (id) => {
+    if (!dossierSaveBtn) return;
+    dossierSaveBtn.textContent = savedIds.includes(id) ? "Na Seleção ♥" : "Salvar na Seleção";
+  };
+
+  const openDossier = (res) => {
+    activeDossier = res;
+    document.getElementById("dossierWebp").srcset = res.webp;
+    const img = document.getElementById("dossierImg");
+    img.src = res.img;
+    img.alt = res.name;
+    document.getElementById("dossierRoman").textContent = res.roman;
+    document.getElementById("dossierLocation").textContent = res.location;
+    document.getElementById("dossierTitle").textContent = res.name;
+    document.getElementById("dossierPrice").textContent = formatBRL(res.price);
+    document.getElementById("dossierDesc").textContent = res.desc;
+    document.getElementById("dossierSpecs").innerHTML = `
+      <div><dt>Área Privativa</dt><dd>${res.area}</dd></div>
+      <div><dt>Terreno / Tipologia</dt><dd>${res.lot}</dd></div>
+      <div><dt>Suítes</dt><dd>${res.suites}</dd></div>
+      <div><dt>Garagem</dt><dd>${res.garage}</dd></div>
+    `;
+    document.getElementById("dossierHighlights").innerHTML = res.highlights.map((h) => `<li>${h}</li>`).join("");
+    syncDossierSaveBtn(res.id);
+    openModal("dossierModal");
+  };
+
+  dossierSaveBtn?.addEventListener("click", () => activeDossier && toggleSaved(activeDossier.id));
+
+  document.getElementById("dossierSimBtn")?.addEventListener("click", () => {
+    if (!activeDossier) return;
+    if (simValue) simValue.value = String(activeDossier.price);
+    simRef = activeDossier.name;
+    calcSim();
+    closeModal("dossierModal");
+    requestAnimationFrame(() => document.getElementById("simulador")?.scrollIntoView({ behavior: "smooth" }));
+  });
+
+  // Modal B: Visita Vertical Bottom-Sheet
+  const visitRes = document.getElementById("visitRes");
+  const visitDate = document.getElementById("visitDate");
+  if (visitRes) {
+    visitRes.innerHTML =
+      `<option value="Curadoria Personalizada">Quero indicação personalizada</option>` +
+      RESIDENCES.map((r) => `<option value="${r.name}">${r.roman} · ${r.name}</option>`).join("");
+  }
+  if (visitDate) {
+    const t = new Date().toISOString().split("T")[0];
+    visitDate.min = t;
+    visitDate.value = t;
+  }
+
+  const openVisit = (resName = null) => {
+    if (visitRes && resName) visitRes.value = resName;
+    openModal("visitModal");
+  };
+
+  document.getElementById("dossierVisitBtn")?.addEventListener("click", () => {
+    const name = activeDossier?.name || null;
+    closeModal("dossierModal");
+    openVisit(name);
+  });
+  document.getElementById("heroVisitTrigger")?.addEventListener("click", () => openVisit());
+  document.getElementById("footerOpenVisitBtn")?.addEventListener("click", () => openVisit());
+  document.getElementById("mobileOpenVisit")?.addEventListener("click", () => {
+    setMenuOpen(false);
+    openVisit();
+  });
+
+  document.getElementById("visitForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("visitName")?.value.trim();
+    if (!name) {
+      showToast("Informe seu nome para agendar a visita.");
+      return;
+    }
+    const dateFmt = (visitDate?.value || "").split("-").reverse().join("/");
+    closeModal("visitModal");
+    showToast("Abrindo confirmação no WhatsApp...");
+    openWhatsApp(
+      `Olá, Eduardo! Sou ${name} e gostaria de agendar uma visita privada:\n• Residência: ${visitRes?.value}\n• Data: ${dateFmt}\n• Horário: ${document.getElementById("visitShift")?.value}`
+    );
+  });
+
+  // Modal C: Drawer Lateral Seleção Privada
+  const renderSavedDrawer = () => {
+    const listEl = document.getElementById("savedList");
+    const footEl = document.getElementById("savedFoot");
+    if (!listEl || !footEl) return;
+    const items = savedIds.map((id) => RESIDENCES.find((r) => r.id === id)).filter(Boolean);
+    footEl.hidden = items.length === 0;
+    if (!items.length) {
+      listEl.innerHTML = `<p style="color:var(--ink-muted);font-size:0.9rem;">Nenhuma residência na sua seleção ainda. Toque no coração nos cards do acervo para montar sua lista privada.</p>`;
+      return;
+    }
+    listEl.innerHTML = items
+      .map(
+        (r) => `
+        <div class="saved-row">
+          <img src="${r.img}" alt="${r.name}" />
+          <div>
+            <span class="saved-row-name">${r.roman} · ${r.name}</span>
+            <span class="saved-row-meta">${formatBRL(r.price)} · ${r.area}</span>
+          </div>
+          <button type="button" class="saved-remove" data-rm="${r.id}" aria-label="Remover">&times;</button>
+        </div>
+      `
+      )
+      .join("");
+    listEl.querySelectorAll("[data-rm]").forEach((b) =>
+      b.addEventListener("click", () => {
+        toggleSaved(b.dataset.rm);
+        renderSavedDrawer();
+      })
+    );
+  };
+
+  document.getElementById("openSavedDrawerBtn")?.addEventListener("click", () => {
+    renderSavedDrawer();
+    openModal("savedModal");
+  });
+
+  document.getElementById("savedSendWaBtn")?.addEventListener("click", () => {
+    const items = savedIds.map((id) => RESIDENCES.find((r) => r.id === id)).filter(Boolean);
+    if (!items.length) return;
+    const lines = items.map((r) => `• ${r.roman} ${r.name} (${formatBRL(r.price)})`).join("\n");
+    openWhatsApp(`Olá, Eduardo! Montei esta seleção privada no site da VALMORA:\n${lines}`);
+  });
+
+  // Modal D: Transversal Diagonal Atendimento
+  const openInquiry = () => openModal("inquiryModal");
+  document.getElementById("openPrivateInquiryBtn")?.addEventListener("click", openInquiry);
+  document.getElementById("footerOpenInquiryBtn")?.addEventListener("click", openInquiry);
+  document.getElementById("mobileOpenInquiry")?.addEventListener("click", () => {
+    setMenuOpen(false);
+    openInquiry();
+  });
+
+  document.getElementById("inquiryForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("inqName")?.value.trim();
+    if (!name) {
+      showToast("Informe seu nome para continuar.");
+      return;
+    }
+    const goal = document.getElementById("inqGoal")?.value;
+    const budget = document.getElementById("inqBudget")?.value;
+    const notes = document.getElementById("inqNotes")?.value.trim();
+    closeModal("inquiryModal");
+    showToast("Abrindo conversa privada no WhatsApp...");
+    openWhatsApp(
+      `Olá, Eduardo! Sou ${name} e gostaria de iniciar um atendimento privado na VALMORA.\n• Assunto: ${goal}\n• Faixa: ${budget}` +
+        (notes ? `\n• Observações: ${notes}` : "")
+    );
+  });
+
+  document.getElementById("lgpdOpen")?.addEventListener("click", () => openModal("lgpdModal"));
+
+  /* ------------------------------------------------------------------------
+     EXPERTISE ACORDEÃO
+     ------------------------------------------------------------------------ */
+  const expRows = Array.from(document.querySelectorAll(".expertise-row"));
+  expRows.forEach((row) => {
+    const trg = row.querySelector(".expertise-trigger");
+    const pnl = row.querySelector(".expertise-panel");
+    trg?.addEventListener("click", () => {
+      const open = !row.classList.contains("is-open");
+      expRows.forEach((r) => {
+        r.classList.remove("is-open");
+        r.querySelector(".expertise-trigger")?.setAttribute("aria-expanded", "false");
+        const p = r.querySelector(".expertise-panel");
+        if (p) p.hidden = true;
+      });
+      if (open) {
+        row.classList.add("is-open");
+        trg.setAttribute("aria-expanded", "true");
+        if (pnl) pnl.hidden = false;
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     ANIMAÇÃO 8 & 9: REVEAL + HAIRLINE DRAW + CONTADOR + BOTÕES MAGNÉTICOS (DESKTOP)
+     ------------------------------------------------------------------------ */
+  const revObs = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-visible");
+        revObs.unobserve(en.target);
       });
     },
-    { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.12 }
   );
+  document.querySelectorAll("[data-reveal]").forEach((el) => revObs.observe(el));
 
-  document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
-
-  const kpiObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = Number(el.dataset.count || 0);
-        const prefix = el.dataset.prefix || "";
-        const suffix = el.dataset.suffix || "";
-        const start = performance.now();
-        const duration = 700;
-
+  const countEl = document.querySelector("[data-count]");
+  if (countEl) {
+    new IntersectionObserver(
+      (entries, obs) => {
+        if (!entries[0]?.isIntersecting) return;
+        const target = Number(countEl.dataset.count || 420);
+        const prefix = countEl.dataset.prefix || "";
+        const suffix = countEl.dataset.suffix || "";
+        const t0 = performance.now();
         const tick = (now) => {
-          const p = Math.min(1, (now - start) / duration);
+          const p = Math.min(1, (now - t0) / 800);
           const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+          countEl.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
           if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
-        kpiObserver.unobserve(el);
+        obs.disconnect();
+      },
+      { threshold: 0.4 }
+    ).observe(countEl);
+  }
+
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+        btn.style.transform = `translate(${dx}px, ${dy}px)`;
       });
-    },
-    { threshold: 0.4 }
-  );
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
 
-  document.querySelectorAll(".kpi-num").forEach((el) => kpiObserver.observe(el));
-
-  // Inicialização
-  syncBadges();
-  updateHeroSearchPreview();
-  renderCatalog();
-  calculateSim();
+  syncSavedBadge();
+  renderGallery("todas");
+  calcSim();
 })();
