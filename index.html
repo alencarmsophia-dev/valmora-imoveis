@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="assets/css/style.css?v=4" />
 </head>
 <body>
-  <!-- ANIMAÇÃO 1: CORTINA ARQUITETÔNICA DE ABERTURA (RÁPIDA 0.8s) -->
+  <!-- ANIMAÇÃO 1: CORTINA ARQUITETÔNICA SPLIT (0.7s) -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-half preloader-top"></div>
     <div class="preloader-half preloader-bottom"></div>
@@ -24,32 +24,31 @@
     </div>
   </div>
 
-  <!-- ANIMAÇÃO 2: RÉGUA ARQUITETÔNICA DE PROGRESSO DE LEITURA -->
+  <!-- ANIMAÇÃO 2: RÉGUA HAIRLINE DE PROGRESSO -->
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 
-  <!-- HEADER MINIMALISTA ADAPTATIVO (OBSIDIANA <-> MARFIM) -->
+  <!-- HEADER MINIMALISTA ADAPTATIVO (ZERO POLUIÇÃO) -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="#hero" class="brand" aria-label="VALMORA — Início">
-        <img src="assets/img/logo-valmora.svg" alt="" class="brand-mark" width="28" height="28" />
+        <img src="assets/img/logo-valmora.svg" alt="" class="brand-mark" width="26" height="26" />
         <span class="brand-wordmark">VALMORA</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Navegação principal">
         <a href="#manifesto" class="nav-link">Manifesto</a>
         <a href="#acervo" class="nav-link">Acervo</a>
-        <a href="#contraste" class="nav-link">Luz &amp; Obra</a>
+        <a href="#contraste" class="nav-link">Dia &amp; Noite</a>
         <a href="#arquitetura" class="nav-link">Pilares</a>
         <a href="#simulador" class="nav-link">Simulação</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="header-pill-icon" id="openSavedDrawerBtn" aria-label="Abrir seleção privada">
+        <button type="button" class="header-saved-btn" id="openSavedDrawerBtn" aria-label="Abrir seleção privada" hidden>
           <span class="pill-dot" aria-hidden="true"></span>
-          <span>Seleção</span>
-          <span class="saved-count" id="savedCount">0</span>
+          <span id="savedCount">0</span>
         </button>
-        <button type="button" class="btn-header-cta magnetic" id="openPrivateInquiryBtn">Atendimento Privado</button>
+        <button type="button" class="btn-header-cta magnetic" id="openPrivateInquiryBtn">Atendimento</button>
         <button
           type="button"
           class="menu-toggle"
@@ -65,7 +64,7 @@
     </div>
   </header>
 
-  <!-- MENU MOBILE FLUTUANTE COMPACTO (VIDRO FOSCO NO CANTO SUPERIOR DIREITO) -->
+  <!-- MENU MOBILE FLUTUANTE COMPACTO -->
   <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" hidden></div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menu rápido" hidden>
     <div class="mobile-menu-head">
@@ -74,42 +73,42 @@
     </div>
     <ul class="mobile-menu-list">
       <li><a href="#acervo" class="mobile-menu-link">Acervo Privado</a></li>
-      <li><a href="#contraste" class="mobile-menu-link">Luz &amp; Obra</a></li>
+      <li><a href="#contraste" class="mobile-menu-link">Dia &amp; Noite</a></li>
       <li><a href="#arquitetura" class="mobile-menu-link">Pilares</a></li>
       <li><a href="#simulador" class="mobile-menu-link">Simulação</a></li>
-      <li><button type="button" class="mobile-menu-link mobile-menu-btn" id="mobileOpenVisit">Agendar Visita</button></li>
+      <li><button type="button" class="mobile-menu-link" id="mobileOpenVisit">Agendar Visita</button></li>
     </ul>
     <div class="mobile-menu-foot">
-      <button type="button" class="mobile-menu-wa" id="mobileOpenInquiry">Atendimento Confidencial</button>
+      <button type="button" class="mobile-menu-wa" id="mobileOpenInquiry">Atendimento Privado</button>
     </div>
   </nav>
 
   <main>
-    <!-- CAPÍTULO 01: HERO ARQUITETÔNICA INSTANTÂNEA (100svh, ZERO ATRASO DE SCROLL, WIPE DIAGONAL) -->
+    <!-- CAPÍTULO 01: HERO MINIMALISTA LIMPA (100svh, ZERO POLUIÇÃO, WIPE DIAGONAL AUTOMÁTICO) -->
     <section class="hero-stage" id="hero" aria-label="Vitrine arquitetônica VALMORA">
       <div class="hero-media-stack" aria-hidden="true">
         <figure class="hero-plate is-active" data-plate="0">
           <picture>
-            <source srcset="assets/img/fachada-noturna.webp" type="image/webp" />
-            <img src="assets/img/fachada-noturna.jpg" alt="Fachada monumental iluminada sobre espelho d'água ao crepúsculo" width="1344" height="756" fetchpriority="high" />
+            <source srcset="assets/img/hero-principal.webp" type="image/webp" />
+            <img src="assets/img/hero-principal.jpg" alt="Residência contemporânea em concreto e travertino sobre espelho d'água ao pôr do sol" width="1344" height="756" fetchpriority="high" />
           </picture>
         </figure>
         <figure class="hero-plate" data-plate="1">
           <picture>
             <source srcset="assets/img/capa-02-arquitetura.webp" type="image/webp" />
-            <img src="assets/img/capa-02-arquitetura.jpg" alt="Residência em balanço de concreto aparente e vidro ao pôr do sol" width="1344" height="756" loading="lazy" decoding="async" />
+            <img src="assets/img/capa-02-arquitetura.jpg" alt="Residência em balanço arquitetônico ao entardecer" width="1344" height="756" loading="lazy" decoding="async" />
           </picture>
         </figure>
         <figure class="hero-plate" data-plate="2">
           <picture>
             <source srcset="assets/img/capa-03-limiar.webp" type="image/webp" />
-            <img src="assets/img/capa-03-limiar.jpg" alt="Pavilhão em travertino e piscina infinita ao anoitecer" width="1344" height="756" loading="lazy" decoding="async" />
+            <img src="assets/img/capa-03-limiar.jpg" alt="Pavilhão em travertino com piscina infinita" width="1344" height="756" loading="lazy" decoding="async" />
           </picture>
         </figure>
         <figure class="hero-plate" data-plate="3">
           <picture>
             <source srcset="assets/img/capa-04-interior.webp" type="image/webp" />
-            <img src="assets/img/capa-04-interior.jpg" alt="Sala de estar em travertino bruto e linho banhada por luz natural" width="1344" height="756" loading="lazy" decoding="async" />
+            <img src="assets/img/capa-04-interior.jpg" alt="Interior em travertino bruto e linho banhado por luz natural" width="1344" height="756" loading="lazy" decoding="async" />
           </picture>
         </figure>
       </div>
@@ -117,51 +116,24 @@
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-hud">
-        <div class="hero-top-meta">
-          <span>IMPERATRIZ · MARANHÃO · 5°31'S 47°28'W</span>
-          <span class="hero-plate-counter" id="heroPlateCounter">I — IV</span>
-        </div>
-
-        <div class="hero-center">
-          <p class="hero-eyebrow" id="heroEyebrow">ALTO DA COLINA · EXCLUSIVO OFF-MARKET</p>
+        <div class="hero-body">
+          <p class="hero-kicker" id="heroKicker">VALMORA · IMPERATRIZ – MA</p>
           <h1 class="hero-title" id="heroTitle">Arquitetura que <em>permanece.</em></h1>
-          <p class="hero-sub" id="heroSub">
-            Curadoria de residências autorais, coberturas panorâmicas e patrimônios singulares no eixo nobre de Imperatriz – MA.
-          </p>
-
-          <div class="hero-cta-row">
-            <a href="#acervo" class="btn-editorial-primary magnetic">Explorar Acervo</a>
-            <button type="button" class="btn-editorial-ghost magnetic" id="heroVisitTrigger">Agendar Visita</button>
-          </div>
+          <a href="#acervo" class="btn-editorial-primary magnetic">Explorar Acervo</a>
         </div>
 
-        <div class="hero-bottom">
-          <div class="hero-switcher" role="tablist" aria-label="Alternar cena arquitetônica">
-            <button type="button" class="hero-thumb is-active" data-plate-btn="0" role="tab" aria-selected="true" aria-label="Residência Espelho Azul">
-              <img src="assets/img/fachada-noturna.webp" alt="" width="48" height="48" />
-            </button>
-            <button type="button" class="hero-thumb" data-plate-btn="1" role="tab" aria-selected="false" aria-label="Casa Mirante do Rio">
-              <img src="assets/img/capa-02-arquitetura.webp" alt="" width="48" height="48" />
-            </button>
-            <button type="button" class="hero-thumb" data-plate-btn="2" role="tab" aria-selected="false" aria-label="Villa Basalto & Freijó">
-              <img src="assets/img/capa-03-limiar.webp" alt="" width="48" height="48" />
-            </button>
-            <button type="button" class="hero-thumb" data-plate-btn="3" role="tab" aria-selected="false" aria-label="Cobertura Horizonte Sul">
-              <img src="assets/img/capa-04-interior.webp" alt="" width="48" height="48" />
-            </button>
-          </div>
-
-          <button type="button" class="hero-dossier-link" id="heroOpenFeatured">
-            <span id="heroFeaturedLabel">Residência Espelho Azul · R$ 9.400.000</span>
-            <span class="hero-arrow" aria-hidden="true">&#8594;</span>
-          </button>
+        <div class="hero-rail" role="tablist" aria-label="Cenas arquitetônicas">
+          <button type="button" class="rail-seg is-active" data-plate-btn="0" role="tab" aria-selected="true" aria-label="Cena 1"><span></span></button>
+          <button type="button" class="rail-seg" data-plate-btn="1" role="tab" aria-selected="false" aria-label="Cena 2"><span></span></button>
+          <button type="button" class="rail-seg" data-plate-btn="2" role="tab" aria-selected="false" aria-label="Cena 3"><span></span></button>
+          <button type="button" class="rail-seg" data-plate-btn="3" role="tab" aria-selected="false" aria-label="Cena 4"><span></span></button>
         </div>
       </div>
     </section>
 
-    <!-- ANIMAÇÃO 3: FAIXA TRANSVERSAL ARQUITETÔNICA (MARQUEE DIAGONAL SUTIL) -->
+    <!-- ANIMAÇÃO 3: FAIXA TRANSVERSAL ARQUITETÔNICA -->
     <div class="diagonal-ribbon" aria-hidden="true">
-      <div class="ribbon-track" id="ribbonTrack">
+      <div class="ribbon-track">
         <span>CONCRETO APARENTE</span><i>&bull;</i>
         <span>TRAVERTINO ROMANO</span><i>&bull;</i>
         <span>BEIRA-RIO IMPERATRIZ</span><i>&bull;</i>
@@ -177,10 +149,10 @@
       </div>
     </div>
 
-    <!-- CAPÍTULO 02: MANIFESTO POÉTICO EM MARFIM PURO (#F6F3EE) COM ILUMINAÇÃO PALAVRA POR PALAVRA -->
+    <!-- CAPÍTULO 02: MANIFESTO EM MARFIM PURO (#F6F3EE) COM ILUMINAÇÃO PALAVRA POR PALAVRA -->
     <section class="manifesto-section" id="manifesto" data-theme="light">
       <div class="container manifesto-container">
-        <p class="section-kicker dark">01 · O MANIFESTO VALMORA</p>
+        <p class="section-kicker dark">01 · MANIFESTO</p>
         <p class="manifesto-text" id="manifestoText">
           Um imóvel extraordinário não se mede em metros quadrados. Mede-se em luz, em silêncio, na vista que permanece quando o dia termina — e na arquitetura feita para atravessar gerações.
         </p>
@@ -190,81 +162,79 @@
         <div class="manifesto-metrics" data-reveal>
           <div class="metric-item">
             <span class="metric-value" data-count="420" data-prefix="R$ " data-suffix="M+">R$ 420M+</span>
-            <span class="metric-label">Em ativos imobiliários assessorados com discrição</span>
+            <span class="metric-label">Em ativos assessorados com discrição</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">Off-Market</span>
-            <span class="metric-label">Carteira restrita fora dos portais convencionais</span>
+            <span class="metric-label">Carteira restrita fora de portais abertos</span>
           </div>
           <div class="metric-item">
             <span class="metric-value">CRECI-MA</span>
-            <span class="metric-label">Auditoria jurídica e registral de ponta a ponta</span>
+            <span class="metric-label">Auditoria jurídica e registral completa</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 03: ACERVO ASSIMÉTRICO HORIZONTAL EM OBSIDIANA (COM SKEW DE VELOCIDADE + SALVAR) -->
+    <!-- CAPÍTULO 03: ACERVO ASSIMÉTRICO HORIZONTAL EM OBSIDIANA (TOQUE NO CARD ABRE DOSSIÊ) -->
     <section class="gallery-section" id="acervo" data-theme="dark">
       <div class="container gallery-head" data-reveal>
         <div>
-          <p class="section-kicker">02 · ACERVO SELECIONADO</p>
+          <p class="section-kicker">02 · ACERVO</p>
           <h2 class="section-title">Residências de <em>assinatura.</em></h2>
         </div>
 
         <div class="gallery-controls-wrap">
-          <div class="filter-bar" role="group" aria-label="Filtrar residências por categoria">
+          <div class="filter-bar" role="group" aria-label="Filtrar residências">
             <button type="button" class="filter-pill is-active" data-filter="todas">Todas</button>
             <button type="button" class="filter-pill" data-filter="beira-rio">Beira-Rio</button>
             <button type="button" class="filter-pill" data-filter="condominio">Condomínios</button>
             <button type="button" class="filter-pill" data-filter="cobertura">Coberturas</button>
           </div>
           <div class="gallery-arrows">
-            <button type="button" class="arrow-btn" id="galleryPrev" aria-label="Residência anterior">&#8592;</button>
-            <button type="button" class="arrow-btn" id="galleryNext" aria-label="Próxima residência">&#8594;</button>
+            <button type="button" class="arrow-btn" id="galleryPrev" aria-label="Anterior">&#8592;</button>
+            <button type="button" class="arrow-btn" id="galleryNext" aria-label="Próxima">&#8594;</button>
           </div>
         </div>
       </div>
 
       <div class="gallery-track-wrap">
-        <div class="gallery-track" id="galleryTrack" tabindex="0" aria-label="Galeria horizontal de residências">
-          <!-- Injetado pelo app.js -->
-        </div>
+        <div class="gallery-track" id="galleryTrack" tabindex="0" aria-label="Galeria horizontal de residências"></div>
       </div>
 
       <div class="container gallery-foot">
-        <span class="gallery-status" id="galleryStatus">Exibindo 5 residências exclusivas</span>
-        <span class="gallery-hint">Deslize lateralmente ou toque em uma obra para abrir o dossiê</span>
+        <span class="gallery-status" id="galleryStatus">Exibindo 5 residências</span>
+        <span class="gallery-hint">Deslize lateralmente e toque na obra para abrir o dossiê</span>
       </div>
     </section>
 
-    <!-- CAPÍTULO 04: CORTINA INTERATIVA DIA ↔ CREPÚSCULO + HOTSPOTS ARQUITETÔNICOS -->
+    <!-- CAPÍTULO 04: CORTINA INTERATIVA DIA <-> NOITE (EXATAMENTE A MESMA RESIDÊNCIA) -->
     <section class="contrast-section" id="contraste" data-theme="dark">
       <div class="container">
         <div class="contrast-head" data-reveal>
           <div>
-            <p class="section-kicker">03 · LUZ &amp; OBRA</p>
-            <h2 class="section-title">A mesma arquitetura sob <em>duas atmosferas.</em></h2>
+            <p class="section-kicker">03 · DIA &amp; NOITE</p>
+            <h2 class="section-title">A mesma residência sob <em>duas luzes.</em></h2>
           </div>
-          <p class="contrast-lead">Arraste o divisor metálico para alternar entre a luz natural do dia e a iluminação cênica noturna — ou toque nos pontos da obra.</p>
+          <p class="contrast-lead">Deslize sobre a fachada para ver a arquitetura transformar-se da luz natural do dia para a iluminação cênica 2700K à noite.</p>
         </div>
 
         <div class="contrast-layout" data-reveal>
           <div class="curtain-compare" id="curtainCompare">
             <div class="curtain-layer curtain-after">
               <picture>
-                <source srcset="assets/img/fachada-noturna.webp" type="image/webp" />
-                <img src="assets/img/fachada-noturna.jpg" alt="Atmosfera noturna iluminada" width="1344" height="756" loading="lazy" decoding="async" />
+                <source srcset="assets/img/tour-noite.webp" type="image/webp" />
+                <img src="assets/img/tour-noite.jpg" alt="Mesma residência contemporânea iluminada à noite" width="1344" height="756" loading="lazy" decoding="async" />
               </picture>
-              <span class="curtain-tag tag-right">CREPÚSCULO · 2700K</span>
+              <span class="curtain-tag tag-right">NOITE · 2700K</span>
             </div>
 
             <div class="curtain-layer curtain-before" id="curtainBefore">
               <picture>
                 <source srcset="assets/img/tour-interativo.webp" type="image/webp" />
-                <img src="assets/img/tour-interativo.jpg" alt="Atmosfera diurna em sol natural" width="1344" height="756" loading="lazy" decoding="async" />
+                <img src="assets/img/tour-interativo.jpg" alt="Mesma residência contemporânea sob sol natural do dia" width="1344" height="756" loading="lazy" decoding="async" />
               </picture>
-              <span class="curtain-tag tag-left">LUZ NATURAL · DIA</span>
+              <span class="curtain-tag tag-left">LUZ DO DIA</span>
             </div>
 
             <div class="curtain-divider" id="curtainDivider" aria-hidden="true">
@@ -275,82 +245,58 @@
               type="range"
               id="curtainRange"
               class="curtain-range"
-              min="5"
-              max="95"
-              value="64"
-              aria-label="Comparar luz do dia e iluminação noturna"
+              min="4"
+              max="96"
+              value="58"
+              aria-label="Comparar dia e noite da mesma residência"
             />
           </div>
 
           <div class="hotspot-strip">
-            <button type="button" class="hotspot-chip is-active" data-hs="beiral">
-              <span class="hs-pulse"></span>
-              <span>Beiral 3,2m</span>
-            </button>
-            <button type="button" class="hotspot-chip" data-hs="vidro">
-              <span class="hs-pulse"></span>
-              <span>Vidro Termoacústico</span>
-            </button>
-            <button type="button" class="hotspot-chip" data-hs="raia">
-              <span class="hs-pulse"></span>
-              <span>Raia Borda Infinita</span>
-            </button>
-            <button type="button" class="hotspot-chip" data-hs="jardim">
-              <span class="hs-pulse"></span>
-              <span>Jardim Perimetral</span>
-            </button>
+            <button type="button" class="hotspot-chip is-active" data-hs="beiral"><span class="hs-pulse"></span><span>Beiral 3,2m</span></button>
+            <button type="button" class="hotspot-chip" data-hs="vidro"><span class="hs-pulse"></span><span>Vidro Acústico</span></button>
+            <button type="button" class="hotspot-chip" data-hs="raia"><span class="hs-pulse"></span><span>Raia Infinita</span></button>
+            <button type="button" class="hotspot-chip" data-hs="jardim"><span class="hs-pulse"></span><span>Jardim Perimetral</span></button>
           </div>
 
           <div class="hotspot-readout" aria-live="polite">
             <span class="hs-kicker" id="hsKicker">CONFORTO TÉRMICO · IMPERATRIZ</span>
             <h3 class="hs-title" id="hsTitle">Balanço estrutural que protege a fachada do sol da tarde.</h3>
-            <p class="hs-desc" id="hsDesc">Beiral monolítico em concreto aparente com forro ripado em madeira nobre e fita linear 2700K embutida, reduzindo em até 6°C o calor interno.</p>
+            <p class="hs-desc" id="hsDesc">Beiral monolítico em concreto aparente com forro ripado em madeira nobre e luz linear 2700K embutida, reduzindo em até 6°C o calor interno.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 05: PÁTIO EM CONCRETO E TRAVERTINO — 4 PILARES ARQUITETÔNICOS -->
+    <!-- CAPÍTULO 05: 4 PILARES SOBRE PÁTIO EM CONCRETO -->
     <section class="pillars-section" id="arquitetura" data-theme="dark">
       <div class="pillars-bg" aria-hidden="true">
         <picture>
           <source srcset="assets/img/arquitetura-pilares.webp" type="image/webp" />
-          <img src="assets/img/arquitetura-pilares.jpg" alt="Pátio arquitetônico em concreto aparente e travertino banhado pelo sol" width="1344" height="756" loading="lazy" decoding="async" />
+          <img src="assets/img/arquitetura-pilares.jpg" alt="Pátio arquitetônico em concreto aparente e travertino" width="1344" height="756" loading="lazy" decoding="async" />
         </picture>
         <div class="pillars-scrim"></div>
       </div>
 
       <div class="container pillars-content" data-reveal>
         <div class="pillars-intro">
-          <p class="section-kicker">04 · CRITÉRIO ARQUITETÔNICO</p>
-          <h2 class="section-title">Quatro pilares que definem <em>o nosso olhar.</em></h2>
+          <p class="section-kicker">04 · PILARES</p>
+          <h2 class="section-title">Quatro critérios que definem <em>o nosso olhar.</em></h2>
         </div>
 
         <div class="pillars-interactive">
           <div class="pillar-tabs" role="tablist" aria-label="Pilares arquitetônicos">
-            <button type="button" class="pillar-tab is-active" data-pillar="luz" role="tab" aria-selected="true">
-              <span class="pillar-num">I</span>
-              <span class="pillar-label">Luz</span>
-            </button>
-            <button type="button" class="pillar-tab" data-pillar="materialidade" role="tab" aria-selected="false">
-              <span class="pillar-num">II</span>
-              <span class="pillar-label">Materialidade</span>
-            </button>
-            <button type="button" class="pillar-tab" data-pillar="proporcao" role="tab" aria-selected="false">
-              <span class="pillar-num">III</span>
-              <span class="pillar-label">Proporção</span>
-            </button>
-            <button type="button" class="pillar-tab" data-pillar="paisagem" role="tab" aria-selected="false">
-              <span class="pillar-num">IV</span>
-              <span class="pillar-label">Paisagem</span>
-            </button>
+            <button type="button" class="pillar-tab is-active" data-pillar="luz" role="tab" aria-selected="true"><span class="pillar-num">I</span><span class="pillar-label">Luz</span></button>
+            <button type="button" class="pillar-tab" data-pillar="materialidade" role="tab" aria-selected="false"><span class="pillar-num">II</span><span class="pillar-label">Materialidade</span></button>
+            <button type="button" class="pillar-tab" data-pillar="proporcao" role="tab" aria-selected="false"><span class="pillar-num">III</span><span class="pillar-label">Proporção</span></button>
+            <button type="button" class="pillar-tab" data-pillar="paisagem" role="tab" aria-selected="false"><span class="pillar-num">IV</span><span class="pillar-label">Paisagem</span></button>
           </div>
 
           <div class="pillar-stage" id="pillarStage" aria-live="polite">
             <p class="pillar-stage-tag" id="pillarTag">ORIENTAÇÃO SOLAR &amp; CONFORTO TÉRMICO</p>
             <h3 class="pillar-stage-title" id="pillarTitle">A luz como matéria estrutural.</h3>
             <p class="pillar-stage-desc" id="pillarDesc">
-              Selecionamos projetos cuja implantação privilegia ventilação cruzada, beirais profundos e insolação matinal filtrada — reduzindo carga térmica e desenhando sombras vivas ao longo do dia.
+              Selecionamos projetos cuja implantação privilegia ventilação cruzada, beirais profundos e insolação matinal filtrada — desenhando sombras vivas ao longo do dia.
             </p>
             <div class="pillar-specs" id="pillarSpecs">
               <span>Beirais de 2,4 m a 4,0 m</span>
@@ -362,53 +308,36 @@
       </div>
     </section>
 
-    <!-- CAPÍTULO 06: SIMULAÇÃO PRIVADA DE FINANCIAMENTO (SAC / PRICE) -->
+    <!-- CAPÍTULO 06: SIMULAÇÃO PRIVADA (SAC / PRICE) -->
     <section class="simulator-section" id="simulador" data-theme="dark">
       <div class="container">
         <div class="sim-header" data-reveal>
-          <p class="section-kicker">05 · SIMULAÇÃO PRIVADA</p>
+          <p class="section-kicker">05 · SIMULAÇÃO</p>
           <h2 class="section-title">Planejamento patrimonial <em>sob medida.</em></h2>
-          <p class="sim-lead">Escolha uma residência do acervo ou ajuste o valor para simular parcelas em SAC ou Price.</p>
         </div>
 
-        <div class="sim-presets" id="simPresets" aria-label="Atalhos de valor por residência"></div>
+        <div class="sim-presets" id="simPresets" aria-label="Atalhos por residência"></div>
 
         <div class="sim-grid" data-reveal>
           <div class="sim-controls">
             <div class="sim-field">
-              <div class="sim-field-top">
-                <label for="simValue">Valor do imóvel</label>
-                <strong id="simValueOut">R$ 6.800.000</strong>
-              </div>
+              <div class="sim-field-top"><label for="simValue">Valor do imóvel</label><strong id="simValueOut">R$ 6.800.000</strong></div>
               <input type="range" id="simValue" min="1500000" max="15000000" step="100000" value="6800000" />
             </div>
-
             <div class="sim-field">
-              <div class="sim-field-top">
-                <label for="simDown">Entrada (<span id="simDownPctOut">30%</span>)</label>
-                <strong id="simDownOut">R$ 2.040.000</strong>
-              </div>
+              <div class="sim-field-top"><label for="simDown">Entrada (<span id="simDownPctOut">30%</span>)</label><strong id="simDownOut">R$ 2.040.000</strong></div>
               <input type="range" id="simDown" min="20" max="60" step="5" value="30" />
             </div>
-
             <div class="sim-field">
-              <div class="sim-field-top">
-                <label for="simYears">Prazo de financiamento</label>
-                <strong id="simYearsOut">25 anos (300 meses)</strong>
-              </div>
+              <div class="sim-field-top"><label for="simYears">Prazo</label><strong id="simYearsOut">25 anos (300 meses)</strong></div>
               <input type="range" id="simYears" min="10" max="35" step="5" value="25" />
             </div>
-
             <div class="sim-field">
-              <div class="sim-field-top">
-                <label for="simRate">Taxa anual estimada (Private)</label>
-                <strong id="simRateOut">10,4% a.a.</strong>
-              </div>
+              <div class="sim-field-top"><label for="simRate">Taxa anual estimada</label><strong id="simRateOut">10,4% a.a.</strong></div>
               <input type="range" id="simRate" min="9.0" max="12.5" step="0.1" value="10.4" />
             </div>
 
             <div class="sim-system">
-              <span class="sim-system-label">Sistema de amortização</span>
               <div class="sim-toggle" role="group" aria-label="Sistema de amortização">
                 <button type="button" class="sim-toggle-btn is-active" data-system="SAC">SAC (Decrescente)</button>
                 <button type="button" class="sim-toggle-btn" data-system="PRICE">Price (Fixa)</button>
@@ -422,23 +351,19 @@
               <span class="sim-readout-label" id="simFirstLabel">Primeira parcela estimada (SAC)</span>
               <strong class="sim-readout-value" id="simFirstOut">R$ 55.176</strong>
             </div>
-
             <dl class="sim-breakdown">
-              <div><dt>Valor financiado</dt><dd id="simFinancedOut">R$ 4.760.000</dd></div>
-              <div><dt>Última parcela estimada</dt><dd id="simLastOut">R$ 16.000</dd></div>
-              <div><dt>Entrada prevista</dt><dd id="simSummaryDownOut">R$ 2.040.000</dd></div>
+              <div><dt>Financiado</dt><dd id="simFinancedOut">R$ 4.760.000</dd></div>
+              <div><dt>Última parcela</dt><dd id="simLastOut">R$ 16.000</dd></div>
+              <div><dt>Entrada</dt><dd id="simSummaryDownOut">R$ 2.040.000</dd></div>
             </dl>
-
-            <p class="sim-disclaimer">Estimativa referencial sem seguros MIP/DFI. Condições finais sujeitas à análise de crédito.</p>
-            <button type="button" class="btn-editorial-primary sim-wa-btn magnetic" id="simSendWhatsApp">
-              Enviar simulação ao consultor
-            </button>
+            <p class="sim-disclaimer">Estimativa referencial sem seguros MIP/DFI. Sujeita à análise bancária.</p>
+            <button type="button" class="btn-editorial-primary sim-wa-btn magnetic" id="simSendWhatsApp">Enviar ao consultor</button>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 07: EXPERTISE (ACORDEÃO ARQUITETÔNICO) -->
+    <!-- CAPÍTULO 07: EXPERTISE -->
     <section class="expertise-section" id="expertise" data-theme="dark">
       <div class="container">
         <div class="expertise-head" data-reveal>
@@ -454,10 +379,9 @@
               <span class="expertise-icon" aria-hidden="true"></span>
             </button>
             <div class="expertise-panel">
-              <p>Mapeamento confidencial de residências que não circulam em portais abertos, cruzando arquitetura, incidência solar, vizinhança e valorização patrimonial em Imperatriz e região.</p>
+              <p>Mapeamento confidencial de residências que não circulam em portais abertos, cruzando arquitetura, incidência solar e potencial de valorização em Imperatriz.</p>
             </div>
           </article>
-
           <article class="expertise-row">
             <button type="button" class="expertise-trigger" aria-expanded="false">
               <span class="expertise-index">II</span>
@@ -465,10 +389,9 @@
               <span class="expertise-icon" aria-hidden="true"></span>
             </button>
             <div class="expertise-panel" hidden>
-              <p>Auditoria completa de matrículas, certidões vintenárias, habite-se, regularidade fiscal e documentação de incorporação antes de qualquer assinatura.</p>
+              <p>Auditoria completa de matrículas, certidões vintenárias, habite-se e regularidade fiscal antes de qualquer assinatura.</p>
             </div>
           </article>
-
           <article class="expertise-row">
             <button type="button" class="expertise-trigger" aria-expanded="false">
               <span class="expertise-index">III</span>
@@ -476,10 +399,9 @@
               <span class="expertise-icon" aria-hidden="true"></span>
             </button>
             <div class="expertise-panel" hidden>
-              <p>Condução direta entre comprador e proprietário com confidencialidade patrimonial, estruturação de permutas seletivas e alinhamento junto a mesas de crédito Private.</p>
+              <p>Condução direta entre comprador e proprietário com confidencialidade patrimonial e alinhamento junto a mesas de crédito Private.</p>
             </div>
           </article>
-
           <article class="expertise-row">
             <button type="button" class="expertise-trigger" aria-expanded="false">
               <span class="expertise-index">IV</span>
@@ -487,19 +409,19 @@
               <span class="expertise-icon" aria-hidden="true"></span>
             </button>
             <div class="expertise-panel" hidden>
-              <p>Acompanhamento presencial em cartório, transferência de titularidades e suporte pós-aquisição com arquitetos parceiros.</p>
+              <p>Acompanhamento presencial em cartório e suporte pós-aquisição com arquitetos parceiros.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 08: FECHAMENTO NOTURNO — INICIE UMA CONVERSA PRIVADA -->
+    <!-- CAPÍTULO 08: FECHAMENTO NOTURNO -->
     <section class="contact-section" id="contato" data-theme="dark">
       <div class="contact-bg" aria-hidden="true">
         <picture>
-          <source srcset="assets/img/capa-03-limiar.webp" type="image/webp" />
-          <img src="assets/img/capa-03-limiar.jpg" alt="Pavilhão contemporâneo iluminado sobre espelho d'água" width="1344" height="756" loading="lazy" decoding="async" />
+          <source srcset="assets/img/fachada-noturna.webp" type="image/webp" />
+          <img src="assets/img/fachada-noturna.jpg" alt="Fachada residencial contemporânea iluminada ao crepúsculo" width="1344" height="756" loading="lazy" decoding="async" />
         </picture>
         <div class="contact-scrim"></div>
       </div>
@@ -507,12 +429,10 @@
       <div class="container contact-inner" data-reveal>
         <p class="section-kicker">ATENDIMENTO CONFIDENCIAL</p>
         <h2 class="contact-title">Inicie uma conversa <em>privada.</em></h2>
-        <p class="contact-sub">
-          Visitas particulares ou avaliação sigilosa do seu imóvel são conduzidas diretamente por Eduardo Alencar, Diretor de Curadoria.
-        </p>
+        <p class="contact-sub">Visitas particulares e avaliações sigilosas conduzidas por Eduardo Alencar, Diretor de Curadoria.</p>
         <div class="contact-cta-row">
-          <button type="button" class="btn-editorial-primary magnetic" id="footerOpenVisitBtn">Agendar Visita (Vertical)</button>
-          <button type="button" class="btn-editorial-ghost magnetic" id="footerOpenInquiryBtn">Atendimento &amp; Avaliação</button>
+          <button type="button" class="btn-editorial-primary magnetic" id="footerOpenVisitBtn">Agendar Visita</button>
+          <button type="button" class="btn-editorial-ghost magnetic" id="footerOpenInquiryBtn">Falar com Diretoria</button>
         </div>
       </div>
     </section>
@@ -523,7 +443,7 @@
     <div class="container footer-grid">
       <div class="footer-col">
         <div class="footer-brand">
-          <img src="assets/img/logo-valmora.svg" alt="" width="28" height="28" />
+          <img src="assets/img/logo-valmora.svg" alt="" width="26" height="26" />
           <span>VALMORA</span>
         </div>
         <p class="footer-legal-copy">
@@ -537,11 +457,11 @@
       <div class="footer-col">
         <h3 class="footer-heading">Navegação</h3>
         <ul class="footer-links">
-          <li><a href="#manifesto">O Manifesto</a></li>
+          <li><a href="#manifesto">Manifesto</a></li>
           <li><a href="#acervo">Acervo Privado</a></li>
-          <li><a href="#contraste">Luz &amp; Obra</a></li>
-          <li><a href="#arquitetura">Pilares Arquitetônicos</a></li>
-          <li><a href="#simulador">Simulação Privada</a></li>
+          <li><a href="#contraste">Dia &amp; Noite</a></li>
+          <li><a href="#arquitetura">Pilares</a></li>
+          <li><a href="#simulador">Simulação</a></li>
         </ul>
       </div>
 
@@ -581,21 +501,15 @@
     </div>
 
     <div class="container footer-bottom">
-      <span>&copy; 2026 VALMORA Negócios Imobiliários. Todos os direitos reservados.</span>
+      <span>&copy; 2026 VALMORA Negócios Imobiliários.</span>
       <button type="button" class="lgpd-trigger" id="lgpdOpen">Privacidade &amp; LGPD</button>
     </div>
   </footer>
 
-  <!-- TOAST MINIMALISTA -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- ======================================================================
-       MODAIS EM 4 GEOMETRIAS DISTINTAS (HORIZONTAL SPLIT, VERTICAL BOTTOM-SHEET,
-       DRAWER LATERAL DIREITO E TRANSVERSAL DIAGONAL)
-       ====================================================================== -->
-
-  <!-- MODAL A (HORIZONTAL SPLIT-CURTAIN): DOSSIÊ DA RESIDÊNCIA -->
-  <div class="modal-backdrop modal-split-wrap" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" hidden>
+  <!-- MODAL A (HORIZONTAL SPLIT-CURTAIN): DOSSIÊ -->
+  <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" hidden>
     <div class="dossier-dialog">
       <button type="button" class="modal-close" data-close-modal="dossierModal" aria-label="Fechar dossiê">&times;</button>
       <div class="dossier-media">
@@ -610,31 +524,27 @@
         <h3 class="dossier-title" id="dossierTitle"></h3>
         <p class="dossier-price" id="dossierPrice"></p>
         <p class="dossier-desc" id="dossierDesc"></p>
-
         <dl class="dossier-specs" id="dossierSpecs"></dl>
-
         <div class="dossier-materials">
           <span class="dossier-sublabel">Destaques arquitetônicos</span>
           <ul id="dossierHighlights"></ul>
         </div>
-
         <div class="dossier-actions">
           <button type="button" class="btn-editorial-primary" id="dossierVisitBtn">Agendar Visita</button>
           <button type="button" class="btn-editorial-ghost" id="dossierSimBtn">Simular</button>
-          <button type="button" class="btn-editorial-ghost" id="dossierSaveBtn">Salvar na Seleção</button>
+          <button type="button" class="btn-editorial-ghost" id="dossierSaveBtn">Salvar</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL B (VERTICAL BOTTOM-SHEET): AGENDAR VISITA PRIVADA -->
+  <!-- MODAL B (VERTICAL BOTTOM-SHEET): VISITA PRIVADA -->
   <div class="modal-backdrop modal-sheet-wrap" id="visitModal" role="dialog" aria-modal="true" aria-labelledby="visitTitle" hidden>
     <div class="sheet-dialog">
       <div class="sheet-handle" aria-hidden="true"></div>
       <button type="button" class="modal-close" data-close-modal="visitModal" aria-label="Fechar agendamento">&times;</button>
-      <p class="section-kicker">VISITA PRIVADA · ENTRADA VERTICAL</p>
+      <p class="section-kicker">VISITA PRIVADA</p>
       <h3 class="sheet-title" id="visitTitle">Reserve sua visita particular.</h3>
-
       <form class="sheet-form" id="visitForm" novalidate>
         <div class="form-row">
           <label for="visitRes">Residência</label>
@@ -663,11 +573,11 @@
     </div>
   </div>
 
-  <!-- MODAL C (HORIZONTAL RIGHT DRAWER): SELEÇÃO PRIVADA & COMPARAÇÃO -->
+  <!-- MODAL C (HORIZONTAL RIGHT DRAWER): SELEÇÃO PRIVADA -->
   <div class="modal-backdrop modal-drawer-wrap" id="savedModal" role="dialog" aria-modal="true" aria-labelledby="savedTitle" hidden>
     <div class="drawer-dialog">
       <button type="button" class="modal-close" data-close-modal="savedModal" aria-label="Fechar seleção">&times;</button>
-      <p class="section-kicker">SUA CURADORIA · PAINEL LATERAL</p>
+      <p class="section-kicker">CURADORIA PESSOAL</p>
       <h3 class="drawer-title" id="savedTitle">Seleção Privada</h3>
       <div class="saved-list" id="savedList"></div>
       <div class="drawer-foot" id="savedFoot" hidden>
@@ -676,13 +586,12 @@
     </div>
   </div>
 
-  <!-- MODAL D (TRANSVERSAL DIAGONAL CLIP-PATH): ATENDIMENTO CONFIDENCIAL & AVALIAÇÃO -->
-  <div class="modal-backdrop modal-diagonal-wrap" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle" hidden>
+  <!-- MODAL D (TRANSVERSAL DIAGONAL): ATENDIMENTO CONFIDENCIAL -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle" hidden>
     <div class="diagonal-dialog">
       <button type="button" class="modal-close" data-close-modal="inquiryModal" aria-label="Fechar atendimento">&times;</button>
-      <p class="section-kicker">ATENDIMENTO CONFIDENCIAL · TRANSVERSAL</p>
+      <p class="section-kicker">ATENDIMENTO CONFIDENCIAL</p>
       <h3 class="sheet-title" id="inquiryTitle">Inicie uma conversa privada.</h3>
-
       <form class="sheet-form" id="inquiryForm" novalidate>
         <div class="form-row">
           <label for="inqName">Seu nome</label>
@@ -715,7 +624,7 @@
     </div>
   </div>
 
-  <!-- MODAL E: PRIVACIDADE & LGPD -->
+  <!-- MODAL E: LGPD -->
   <div class="modal-backdrop" id="lgpdModal" role="dialog" aria-modal="true" aria-labelledby="lgpdTitle" hidden>
     <div class="lgpd-dialog">
       <button type="button" class="modal-close" data-close-modal="lgpdModal" aria-label="Fechar privacidade">&times;</button>
@@ -729,6 +638,6 @@
     </div>
   </div>
 
-  <script src="assets/js/app.js?v=3" defer></script>
+  <script src="assets/js/app.js?v=4" defer></script>
 </body>
 </html>
