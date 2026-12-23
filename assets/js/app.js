@@ -1,11 +1,11 @@
 /* ==========================================================================
-   VALMORA v4 — Quiet Luxury Minimalism
+   VALMORA v5 — Quiet Luxury Minimalism
    Hero Limpa · Mesma Residência Dia/Noite com Auto-Demo · 4 Geometrias de Modais
    ========================================================================== */
 
 (() => {
   const WHATSAPP_NUMBER = "5599984731371";
-  const STORAGE_SAVED = "valmora_v4_saved";
+  const STORAGE_SAVED = "valmora_v5_saved";
 
   const RESIDENCES = [
     {
@@ -30,8 +30,29 @@
       ]
     },
     {
-      id: "pavilhao-cedro",
+      id: "vila-do-parque",
       roman: "II",
+      name: "Casa Térrea Vila do Parque",
+      category: "condominio",
+      location: "Cond. Eco Park · Imperatriz – MA",
+      price: 890000,
+      area: "185 m²",
+      lot: "300 m²",
+      suites: "3 Suítes",
+      garage: "2 Vagas",
+      wide: true,
+      img: "assets/img/residencia-06.jpg",
+      webp: "assets/img/residencia-06.webp",
+      desc: "Casa térrea prática e luminosa em condomínio fechado, com fachada em ripado natural, pedra rústica e garagem coberta para dois veículos.",
+      highlights: [
+        "Planta térrea funcional sem degraus e integração sala-cozinha",
+        "Área gourmet coberta com churrasqueira e quintal gramado",
+        "Condomínio com portaria 24h, quadra e parque infantil"
+      ]
+    },
+    {
+      id: "pavilhao-cedro",
+      roman: "III",
       name: "Pavilhão Cedro & Vidro",
       category: "condominio",
       location: "Reserva Imperial · Imperatriz – MA",
@@ -40,7 +61,7 @@
       lot: "900 m²",
       suites: "4 Suítes",
       garage: "4 Vagas",
-      wide: true,
+      wide: false,
       img: "assets/img/residencia-02.jpg",
       webp: "assets/img/residencia-02.webp",
       desc: "Horizontalidade acolhedora em forro de cedro maciço, vidro estrutural e iluminação cênica pensada para o entardecer.",
@@ -51,8 +72,29 @@
       ]
     },
     {
+      id: "sobrado-alvorada",
+      roman: "IV",
+      name: "Sobrado Alvorada",
+      category: "condominio",
+      location: "Cond. Quinta do Sol · Imperatriz – MA",
+      price: 1150000,
+      area: "215 m²",
+      lot: "320 m²",
+      suites: "3 Suítes",
+      garage: "2 Vagas",
+      wide: true,
+      img: "assets/img/residencia-07.jpg",
+      webp: "assets/img/residencia-07.webp",
+      desc: "Sobrado contemporâneo de linhas limpas com sacada em vidro, brises metálicos e setorização íntima reservada no pavimento superior.",
+      highlights: [
+        "Suíte do casal com closet, varanda privativa e persiana automatizada",
+        "Sala de estar e jantar integradas com iluminação natural",
+        "Infraestrutura pronta para energia solar e ar-condicionado"
+      ]
+    },
+    {
       id: "cobertura-horizonte",
-      roman: "III",
+      roman: "V",
       name: "Cobertura Horizonte Sul",
       category: "cobertura",
       location: "Orla do Tocantins · Imperatriz – MA",
@@ -72,17 +114,38 @@
       ]
     },
     {
+      id: "casa-varanda-gourmet",
+      roman: "VI",
+      name: "Casa Varanda Gourmet",
+      category: "condominio",
+      location: "Cond. Jardins do Lago · Imperatriz – MA",
+      price: 940000,
+      area: "195 m²",
+      lot: "330 m²",
+      suites: "3 Suítes",
+      garage: "2 Vagas",
+      wide: true,
+      img: "assets/img/residencia-08.jpg",
+      webp: "assets/img/residencia-08.webp",
+      desc: "Residência térrea aconchegante com varanda gourmet em forro amadeirado, bancada em pedra natural e piscina compacta com jardim privativo.",
+      highlights: [
+        "Espaço gourmet completo integrado à piscina aquecida",
+        "Piso atérmico em pedra natural no deck e muros com cerca viva",
+        "Cozinha planejada com despensa e área de serviço reservada"
+      ]
+    },
+    {
       id: "villa-basalto",
-      roman: "IV",
+      roman: "VII",
       name: "Villa Basalto & Freijó",
       category: "condominio",
-      location: "Jardins de Imperatriz · MA",
+      location: "Jardins de Imperatriz – MA",
       price: 7900000,
       area: "760 m²",
       lot: "1.350 m²",
       suites: "5 Suítes",
       garage: "6 Vagas",
-      wide: true,
+      wide: false,
       img: "assets/img/residencia-04.jpg",
       webp: "assets/img/residencia-04.webp",
       desc: "Pátio interno brutalista em concreto ripado e brises de freijó, contornado por piscina em basalto escuro sob palmeiras.",
@@ -93,8 +156,29 @@
       ]
     },
     {
+      id: "sobrado-esquina-cedro",
+      roman: "VIII",
+      name: "Sobrado Esquina do Cedro",
+      category: "condominio",
+      location: "Cond. Portal das Águas · Imperatriz – MA",
+      price: 1380000,
+      area: "245 m²",
+      lot: "390 m²",
+      suites: "4 Quartos",
+      garage: "3 Vagas",
+      wide: true,
+      img: "assets/img/residencia-09.jpg",
+      webp: "assets/img/residencia-09.webp",
+      desc: "Sobrado de esquina com hall envidraçado em pé-direito duplo, painéis amadeirados e fachada ventilada voltada para o nascente.",
+      highlights: [
+        "Lote de esquina com duas frentes ajardinadas e excelente ventilação",
+        "Quarto reversível no térreo ideal para escritório ou hóspedes",
+        "Garagem coberta com acesso lateral direto para o quintal"
+      ]
+    },
+    {
       id: "espelho-azul",
-      roman: "V",
+      roman: "IX",
       name: "Residência Espelho Azul",
       category: "beira-rio",
       location: "Alto da Colina · Imperatriz – MA",
@@ -111,6 +195,48 @@
         "Escada escultural autoportante em pedra natural iluminada",
         "Spa privativo com sauna úmida, sala de cinema e academia",
         "Jardim assinado com irrigação automatizada e iluminação cenográfica"
+      ]
+    },
+    {
+      id: "casa-linha-clara",
+      roman: "X",
+      name: "Casa Térrea Linha Clara",
+      category: "condominio",
+      location: "Cond. Recanto Verde · Imperatriz – MA",
+      price: 780000,
+      area: "165 m²",
+      lot: "275 m²",
+      suites: "3 Quartos",
+      garage: "2 Vagas",
+      wide: true,
+      img: "assets/img/residencia-10.jpg",
+      webp: "assets/img/residencia-10.webp",
+      desc: "Projeto térreo atual e acolhedor com volumetria em concreto claro, porta pivotante em madeira e living iluminado por pele de vidro.",
+      highlights: [
+        "Excelente custo-benefício em condomínio familiar tranquilo",
+        "Sala com pé-direito elevado de 4,2 m e jardim frontal planejado",
+        "Suíte principal com porta-balcão para o jardim dos fundos"
+      ]
+    },
+    {
+      id: "sobrado-jardim-interno",
+      roman: "XI",
+      name: "Sobrado Jardim Interno",
+      category: "condominio",
+      location: "Cond. Bela Vista · Imperatriz – MA",
+      price: 1490000,
+      area: "260 m²",
+      lot: "400 m²",
+      suites: "3 Suítes + Escritório",
+      garage: "2 Vagas",
+      wide: false,
+      img: "assets/img/residencia-11.jpg",
+      webp: "assets/img/residencia-11.webp",
+      desc: "Sobrado familiar com base revestida em pedra natural, portas de correr amplas e varanda sombreada voltada para o gramado privativo.",
+      highlights: [
+        "Integração total entre sala, cozinha gourmet e varanda externa",
+        "Quintal gramado amplo com paisagismo e iluminação indireta",
+        "Escritório privativo e 3 suítes bem distribuídas no piso superior"
       ]
     }
   ];
@@ -416,7 +542,6 @@
   const galleryStatus = document.getElementById("galleryStatus");
   const openSavedDrawerBtn = document.getElementById("openSavedDrawerBtn");
   const savedCount = document.getElementById("savedCount");
-  const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
   let currentCategory = "todas";
 
   const syncSavedBadge = () => {
@@ -473,7 +598,7 @@
       .join("");
 
     if (galleryStatus) {
-      galleryStatus.textContent = list.length === 1 ? "Exibindo 1 residência" : `Exibindo ${list.length} residências`;
+      galleryStatus.textContent = `${list.length} residências · Alto padrão & Condomínios`;
     }
 
     galleryTrack.querySelectorAll("[data-save-id]").forEach((btn) =>
