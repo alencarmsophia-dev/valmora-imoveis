@@ -3,34 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>VALMORA — Imóveis Privativos &amp; Arquitetura · Imperatriz – MA</title>
-  <meta name="description" content="Curadoria imobiliária de alto padrão em Imperatriz e Sudoeste do Maranhão. Residências autorais, acervos off-market e atendimento confidencial." />
-  <meta name="theme-color" content="#090909" />
+  <title>VALMORA — Imobiliária de Alto Padrão · Imperatriz – MA</title>
+  <meta name="description" content="Imobiliária boutique de alto padrão em Imperatriz – MA. Casas em condomínio fechado, residências Beira-Rio, coberturas exclusivas, comparador, tour interativo e simulador de financiamento." />
+  <meta name="theme-color" content="#0A0B0D" />
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-valmora.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
 </head>
 <body>
-  <!-- Navegação Arquitetônica Flutuante -->
+  <!-- HEADER FIXO COMPACTO E SEM COLISÕES EM 360px -->
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#cinema" class="brand" aria-label="VALMORA — Início">
-        <img src="assets/img/logo-valmora.svg" alt="" class="brand-mark" width="30" height="30" />
-        <span class="brand-wordmark">VALMORA</span>
+      <a href="#hero" class="brand" aria-label="VALMORA — Início">
+        <img src="assets/img/logo-valmora.svg" alt="" class="brand-mark" width="28" height="28" />
+        <span class="brand-text">
+          <span class="brand-wordmark">VALMORA</span>
+          <span class="brand-sub">IMÓVEIS · IMPERATRIZ</span>
+        </span>
       </a>
 
       <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="#manifesto" class="nav-link">Manifesto</a>
-        <a href="#acervo" class="nav-link">Acervo</a>
-        <a href="#arquitetura" class="nav-link">Arquitetura</a>
+        <a href="#catalogo" class="nav-link">Imóveis</a>
+        <a href="#tour" class="nav-link">Tour 360°</a>
+        <a href="#bairros" class="nav-link">Bairros</a>
         <a href="#simulador" class="nav-link">Simulador</a>
-        <a href="#expertise" class="nav-link">Expertise</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#contato" class="btn-header-cta">Atendimento Privado</a>
+        <button type="button" class="header-icon-btn" id="openFavoritesBtn" aria-label="Abrir imóveis salvos">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.8-9.2-9.2C1.6 8.2 3.6 5 7 5c1.9 0 3.4 1 5 2.7C13.6 6 15.1 5 17 5c3.4 0 5.4 3.2 4.2 6.3-1.7 4.4-9.2 9.2-9.2 9.2z"/>
+          </svg>
+          <span class="header-badge" id="favCountBadge" hidden>0</span>
+        </button>
+
+        <button type="button" class="btn-header-ghost" id="openEvaluateTopBtn">Anunciar Imóvel</button>
+        <button type="button" class="btn-header-gold" id="openVisitTopBtn">Agendar Visita</button>
+
         <button
           type="button"
           class="menu-toggle"
@@ -39,259 +50,303 @@
           aria-controls="mobileMenu"
           aria-label="Abrir menu"
         >
-          <span class="menu-toggle-label">Menu</span>
-          <span class="menu-toggle-lines" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
+          <span>Menu</span>
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Menu Mobile Flutuante Compacto (vidro fosco no canto superior direito) -->
-  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" hidden></div>
+  <!-- MENU MOBILE FLUTUANTE COMPACTO (NUNCA TELA GIGANTE) -->
+  <div class="menu-backdrop" id="mobileMenuBackdrop" hidden></div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menu rápido" hidden>
     <div class="mobile-menu-head">
-      <span class="mobile-menu-kicker">VALMORA · IMPERATRIZ</span>
+      <span class="mobile-menu-kicker">VALMORA · CRECI-MA J-1048</span>
       <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Fechar menu">&times;</button>
     </div>
     <ul class="mobile-menu-list">
-      <li><a href="#acervo" class="mobile-menu-link">Acervo Privado</a></li>
-      <li><a href="#manifesto" class="mobile-menu-link">Manifesto</a></li>
-      <li><a href="#arquitetura" class="mobile-menu-link">Arquitetura</a></li>
+      <li><a href="#catalogo" class="mobile-menu-link">Imóveis em Destaque</a></li>
+      <li><a href="#tour" class="mobile-menu-link">Tour Interativo</a></li>
+      <li><a href="#bairros" class="mobile-menu-link">Bairros Nobres</a></li>
       <li><a href="#simulador" class="mobile-menu-link">Simulador</a></li>
-      <li><a href="#contato" class="mobile-menu-link">Atendimento</a></li>
+      <li><button type="button" class="mobile-menu-link mobile-menu-action" id="mobileMenuEvaluate">Anunciar meu Imóvel</button></li>
     </ul>
     <div class="mobile-menu-foot">
-      <a
-        href="https://wa.me/5599984731371?text=Ol%C3%A1%2C%20gostaria%20de%20iniciar%20um%20atendimento%20privado%20com%20a%20VALMORA."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mobile-menu-wa"
-      >
-        WhatsApp · (99) 98473-1371
-      </a>
+      <button type="button" class="btn-gold-full" id="mobileMenuVisit">Agendar Visita Privada</button>
     </div>
   </nav>
 
   <main>
-    <!-- CAPÍTULO 01: CINEMA ARQUITETÔNICO STICKY (4 CENAS GUIADAS POR SCROLL + CONTROLE MANUAL) -->
-    <section class="cinema-hero" id="cinema" aria-label="Apresentação arquitetônica VALMORA">
-      <div class="cinema-sticky">
-        <div class="cinema-frames" aria-hidden="true">
-          <figure class="cinema-frame is-active" data-scene="0">
-            <picture>
-              <source srcset="assets/img/capa-01-horizonte.webp" type="image/webp" />
-              <img src="assets/img/capa-01-horizonte.jpg" alt="Horizonte dourado sobre o rio ao entardecer" width="1344" height="756" fetchpriority="high" />
-            </picture>
-          </figure>
-          <figure class="cinema-frame" data-scene="1">
-            <picture>
-              <source srcset="assets/img/capa-02-arquitetura.webp" type="image/webp" />
-              <img src="assets/img/capa-02-arquitetura.jpg" alt="Residência contemporânea em balanço de concreto e vidro ao pôr do sol" width="1344" height="756" loading="eager" />
-            </picture>
-          </figure>
-          <figure class="cinema-frame" data-scene="2">
-            <picture>
-              <source srcset="assets/img/capa-03-limiar.webp" type="image/webp" />
-              <img src="assets/img/capa-03-limiar.jpg" alt="Piscina de borda infinita e pavilhão em travertino ao crepúsculo" width="1344" height="756" loading="eager" />
-            </picture>
-          </figure>
-          <figure class="cinema-frame" data-scene="3">
-            <picture>
-              <source srcset="assets/img/capa-04-interior.webp" type="image/webp" />
-              <img src="assets/img/capa-04-interior.jpg" alt="Sala monumental banhada por luz natural com cortinas de linho e travertino" width="1344" height="756" loading="eager" />
-            </picture>
-          </figure>
+    <!-- HERO IMOBILIÁRIA DE IMPACTO IMEDIATO (100svh, ZERO SCROLL-TRAP) -->
+    <section class="hero" id="hero" aria-label="Destaques imobiliários VALMORA">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active" data-slide="0">
+          <picture>
+            <source srcset="assets/img/fachada-noturna.webp" type="image/webp" />
+            <img src="assets/img/fachada-noturna.jpg" alt="Residência Espelho Azul iluminada ao entardecer" width="1344" height="756" fetchpriority="high" />
+          </picture>
+        </div>
+        <div class="hero-slide" data-slide="1">
+          <picture>
+            <source srcset="assets/img/capa-02-arquitetura.webp" type="image/webp" />
+            <img src="assets/img/capa-02-arquitetura.jpg" alt="Residência em balanço contemporâneo ao pôr do sol" width="1344" height="756" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="hero-slide" data-slide="2">
+          <picture>
+            <source srcset="assets/img/capa-03-limiar.webp" type="image/webp" />
+            <img src="assets/img/capa-03-limiar.jpg" alt="Pavilhão com piscina de borda infinita ao crepúsculo" width="1344" height="756" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+        <div class="hero-slide" data-slide="3">
+          <picture>
+            <source srcset="assets/img/capa-04-interior.webp" type="image/webp" />
+            <img src="assets/img/capa-04-interior.jpg" alt="Living contemporâneo em travertino e linho banhado por luz natural" width="1344" height="756" loading="lazy" decoding="async" />
+          </picture>
+        </div>
+      </div>
+
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-top-grid">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">IMOBILIÁRIA BOUTIQUE · IMPERATRIZ – MA</span>
+            <h1 class="hero-title">Encontre o endereço que define o seu <em>próximo ciclo.</em></h1>
+            <p class="hero-subtitle">Casas em condomínio fechado, residências Beira-Rio e coberturas exclusivas com curadoria jurídica completa.</p>
+
+            <div class="hero-actions-row">
+              <a href="#catalogo" class="btn-gold btn-sheen">Explorar Imóveis</a>
+              <button type="button" class="btn-outline" id="heroVisitBtn">Agendar Visita</button>
+            </div>
+          </div>
+
+          <!-- CARD FLUTUANTE DO IMÓVEL EM EXIBIÇÃO + SELETOR CIRCULAR SEM NUMERAÇÃO -->
+          <div class="hero-showcase-panel">
+            <button type="button" class="hero-live-card" id="heroLiveCard" aria-label="Abrir detalhes do imóvel em destaque">
+              <div class="hero-live-top">
+                <span class="hero-live-badge" id="heroLiveBadge">Exclusivo</span>
+                <span class="hero-live-loc" id="heroLiveLoc">Alto da Colina · Imperatriz</span>
+              </div>
+              <strong class="hero-live-name" id="heroLiveName">Residência Espelho Azul</strong>
+              <div class="hero-live-bottom">
+                <span class="hero-live-price" id="heroLivePrice">R$ 9.400.000</span>
+                <span class="hero-live-specs" id="heroLiveSpecs">840 m² · 6 Suítes</span>
+              </div>
+              <span class="hero-live-cta">Ver dossiê completo &#8594;</span>
+            </button>
+
+            <div class="hero-thumbs" role="tablist" aria-label="Alternar imóvel na capa">
+              <button type="button" class="hero-thumb is-active" data-slide-btn="0" role="tab" aria-selected="true" aria-label="Residência Espelho Azul">
+                <img src="assets/img/fachada-noturna.webp" alt="" width="56" height="56" />
+              </button>
+              <button type="button" class="hero-thumb" data-slide-btn="1" role="tab" aria-selected="false" aria-label="Casa Mirante do Rio">
+                <img src="assets/img/capa-02-arquitetura.webp" alt="" width="56" height="56" />
+              </button>
+              <button type="button" class="hero-thumb" data-slide-btn="2" role="tab" aria-selected="false" aria-label="Villa Basalto & Freijó">
+                <img src="assets/img/capa-03-limiar.webp" alt="" width="56" height="56" />
+              </button>
+              <button type="button" class="hero-thumb" data-slide-btn="3" role="tab" aria-selected="false" aria-label="Cobertura Horizonte Sul">
+                <img src="assets/img/capa-04-interior.webp" alt="" width="56" height="56" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="cinema-vignette" aria-hidden="true"></div>
-
-        <div class="cinema-hud">
-          <div class="cinema-top-meta">
-            <span class="cinema-location">IMPERATRIZ · MARANHÃO · OFF-MARKET</span>
-            <span class="cinema-counter" id="cinemaCounter">01 / 04</span>
+        <!-- BARRA DE BUSCA IMOBILIÁRIA INTEGRADA NA HERO -->
+        <form class="hero-search" id="heroSearchForm" aria-label="Busca rápida de imóveis">
+          <div class="search-field">
+            <label for="searchPurpose">Finalidade</label>
+            <select id="searchPurpose">
+              <option value="todos">Comprar ou Lançamento</option>
+              <option value="Pronto para Morar">Pronto para Morar</option>
+              <option value="Lançamento">Lançamento</option>
+            </select>
           </div>
-
-          <div class="cinema-center">
-            <div class="cinema-caption is-active" data-caption="0">
-              <p class="cinema-eyebrow">01 · O HORIZONTE</p>
-              <h1 class="cinema-title">Arquitetura que <em>permanece.</em></h1>
-              <p class="cinema-sub">Residências autorais e patrimônios singulares no eixo nobre de Imperatriz e do Sudoeste Maranhense.</p>
-            </div>
-            <div class="cinema-caption" data-caption="1">
-              <p class="cinema-eyebrow">02 · A ARQUITETURA</p>
-              <h2 class="cinema-title">Concreto, luz e <em>silêncio.</em></h2>
-              <p class="cinema-sub">Vãos livres sem moldura, balanços esculturais e fachadas desenhadas para dialogar com o clima tropical.</p>
-            </div>
-            <div class="cinema-caption" data-caption="2">
-              <p class="cinema-eyebrow">03 · O LIMIAR</p>
-              <h2 class="cinema-title">Onde abrigo encontra <em>paisagem.</em></h2>
-              <p class="cinema-sub">Espelhos d'água, varandas contínuas e integração total entre interiores nobres e jardins privativos.</p>
-            </div>
-            <div class="cinema-caption" data-caption="3">
-              <p class="cinema-eyebrow">04 · O INTERIOR</p>
-              <h2 class="cinema-title">Matéria prima <em>sem excessos.</em></h2>
-              <p class="cinema-sub">Travertino bruto, madeira brasileira maciça e curadoria imobiliária conduzida sob absoluto sigilo.</p>
-            </div>
-
-            <div class="cinema-cta-row">
-              <a href="#acervo" class="btn-editorial-primary">Explorar Acervo</a>
-              <a href="#simulador" class="btn-editorial-ghost">Simulação Privada</a>
-            </div>
+          <div class="search-field">
+            <label for="searchCategory">Tipo de Imóvel</label>
+            <select id="searchCategory">
+              <option value="todos">Todos os tipos</option>
+              <option value="condominio">Casa em Condomínio</option>
+              <option value="beira-rio">Residência Beira-Rio</option>
+              <option value="cobertura">Cobertura Duplex</option>
+            </select>
           </div>
-
-          <div class="cinema-bottom">
-            <div class="cinema-chapters" role="tablist" aria-label="Cenas da apresentação">
-              <button type="button" class="chapter-btn is-active" data-jump="0" role="tab" aria-selected="true">
-                <span class="chapter-bar"><span></span></span>
-                <span class="chapter-name">Horizonte</span>
-              </button>
-              <button type="button" class="chapter-btn" data-jump="1" role="tab" aria-selected="false">
-                <span class="chapter-bar"><span></span></span>
-                <span class="chapter-name">Arquitetura</span>
-              </button>
-              <button type="button" class="chapter-btn" data-jump="2" role="tab" aria-selected="false">
-                <span class="chapter-bar"><span></span></span>
-                <span class="chapter-name">Limiar</span>
-              </button>
-              <button type="button" class="chapter-btn" data-jump="3" role="tab" aria-selected="false">
-                <span class="chapter-bar"><span></span></span>
-                <span class="chapter-name">Interior</span>
-              </button>
-            </div>
-            <span class="cinema-scroll-cue" id="cinemaScrollCue">Role para percorrer</span>
+          <div class="search-field">
+            <label for="searchNeighborhood">Bairro</label>
+            <select id="searchNeighborhood">
+              <option value="todos">Todos os bairros</option>
+              <option value="Beira-Rio">Beira-Rio</option>
+              <option value="Reserva Imperial">Reserva Imperial</option>
+              <option value="Jardins de Imperatriz">Jardins de Imperatriz</option>
+              <option value="Alto da Colina">Alto da Colina</option>
+            </select>
           </div>
+          <button type="submit" class="btn-gold btn-sheen search-submit" id="heroSearchSubmit">
+            Buscar Imóveis (<span id="heroSearchCount">5</span>)
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAIXA DE INDICADORES IMOBILIÁRIOS ANIMADOS -->
+    <section class="kpi-strip" aria-label="Indicadores da VALMORA">
+      <div class="container kpi-grid">
+        <div class="kpi-item">
+          <strong class="kpi-num" data-count="420" data-prefix="R$ " data-suffix="M+">R$ 420M+</strong>
+          <span class="kpi-label">Em vendas de alto padrão</span>
+        </div>
+        <div class="kpi-item">
+          <strong class="kpi-num" data-count="140" data-prefix="+" data-suffix="">+140</strong>
+          <span class="kpi-label">Famílias atendidas no MA</span>
+        </div>
+        <div class="kpi-item">
+          <strong class="kpi-num" data-count="100" data-prefix="" data-suffix="%">100%</strong>
+          <span class="kpi-label">Imóveis com auditoria jurídica</span>
+        </div>
+        <div class="kpi-item">
+          <strong class="kpi-num" data-count="18" data-prefix="" data-suffix=" min">18 min</strong>
+          <span class="kpi-label">Tempo médio de retorno privado</span>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 02: MANIFESTO POÉTICO EM MARFIM PURO (#F6F3EE) COM ILUMINAÇÃO PALAVRA POR PALAVRA -->
-    <section class="manifesto-section" id="manifesto" data-theme="light">
-      <div class="container manifesto-container">
-        <p class="section-kicker dark">01 · O MANIFESTO VALMORA</p>
-        <p class="manifesto-text" id="manifestoText">
-          Um imóvel extraordinário não se mede em metros quadrados. Mede-se em luz, em silêncio, na vista que permanece quando o dia termina — e na arquitetura feita para atravessar gerações.
-        </p>
-
-        <div class="manifesto-metrics">
-          <div class="metric-item">
-            <span class="metric-value">R$ 420M+</span>
-            <span class="metric-label">Em ativos imobiliários assessorados com discrição</span>
+    <!-- CATÁLOGO DE IMÓVEIS EM DESTAQUE (COM FAVORITOS, COMPARADOR E ORDENAÇÃO) -->
+    <section class="section catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">CARTEIRA EXCLUSIVA · IMPERATRIZ – MA</span>
+            <h2 class="section-title">Imóveis em <em>destaque</em></h2>
           </div>
-          <div class="metric-item">
-            <span class="metric-value">Off-Market</span>
-            <span class="metric-label">Carteira restrita fora dos portais convencionais</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-value">CRECI-MA</span>
-            <span class="metric-label">Atuação jurídica e registral de ponta a ponta</span>
+          <div class="catalog-tools">
+            <label class="sort-wrap">
+              <span class="sr-only">Ordenar imóveis</span>
+              <select id="catalogSort" aria-label="Ordenar imóveis">
+                <option value="featured">Ordenar: Relevância</option>
+                <option value="price-asc">Menor valor</option>
+                <option value="price-desc">Maior valor</option>
+                <option value="area-desc">Maior área (m²)</option>
+                <option value="sqm-asc">Melhor valor/m²</option>
+              </select>
+            </label>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- CAPÍTULO 03: ACERVO ASSIMÉTRICO HORIZONTAL EM OBSIDIANA (#090909) -->
-    <section class="gallery-section" id="acervo" data-theme="dark">
-      <div class="container gallery-head">
-        <div>
-          <p class="section-kicker">02 · ACERVO SELECIONADO</p>
-          <h2 class="section-title">Residências de <em>assinatura.</em></h2>
-        </div>
-
-        <div class="gallery-controls-wrap">
-          <div class="filter-bar" role="group" aria-label="Filtrar residências por categoria">
-            <button type="button" class="filter-pill is-active" data-filter="todas">Todas</button>
-            <button type="button" class="filter-pill" data-filter="beira-rio">Beira-Rio</button>
+        <div class="catalog-filter-row" data-reveal>
+          <div class="filter-pills" role="group" aria-label="Filtrar por categoria">
+            <button type="button" class="filter-pill is-active" data-filter="todos">Todos</button>
             <button type="button" class="filter-pill" data-filter="condominio">Condomínios</button>
+            <button type="button" class="filter-pill" data-filter="beira-rio">Beira-Rio</button>
             <button type="button" class="filter-pill" data-filter="cobertura">Coberturas</button>
           </div>
-          <div class="gallery-arrows">
-            <button type="button" class="arrow-btn" id="galleryPrev" aria-label="Residência anterior">&#8592;</button>
-            <button type="button" class="arrow-btn" id="galleryNext" aria-label="Próxima residência">&#8594;</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="gallery-track-wrap">
-        <div class="gallery-track" id="galleryTrack" tabindex="0" aria-label="Galeria horizontal de residências">
-          <!-- Cards injetados e hidratados pelo JS a partir do catálogo estruturado -->
-        </div>
-      </div>
-
-      <div class="container gallery-foot">
-        <span class="gallery-status" id="galleryStatus">Exibindo 5 residências exclusivas</span>
-        <span class="gallery-hint">Arraste lateralmente ou toque em uma residência para abrir o dossiê</span>
-      </div>
-    </section>
-
-    <!-- CAPÍTULO 04: PÁTIO EM CONCRETO E TRAVERTINO — 4 PILARES INTERATIVOS -->
-    <section class="pillars-section" id="arquitetura" data-theme="dark">
-      <div class="pillars-bg" aria-hidden="true">
-        <picture>
-          <source srcset="assets/img/arquitetura-pilares.webp" type="image/webp" />
-          <img src="assets/img/arquitetura-pilares.jpg" alt="Pátio arquitetônico em concreto aparente e travertino banhado pelo sol" width="1344" height="756" loading="lazy" />
-        </picture>
-        <div class="pillars-scrim"></div>
-      </div>
-
-      <div class="container pillars-content">
-        <div class="pillars-intro">
-          <p class="section-kicker">03 · CRITÉRIO ARQUITETÔNICO</p>
-          <h2 class="section-title">Quatro pilares que definem <em>o nosso olhar.</em></h2>
+          <span class="catalog-count" id="catalogCount">Exibindo 5 imóveis exclusivos</span>
         </div>
 
-        <div class="pillars-interactive">
-          <div class="pillar-tabs" role="tablist" aria-label="Pilares arquitetônicos">
-            <button type="button" class="pillar-tab is-active" data-pillar="luz" role="tab" aria-selected="true">
-              <span class="pillar-num">I</span>
-              <span class="pillar-label">Luz</span>
-            </button>
-            <button type="button" class="pillar-tab" data-pillar="materialidade" role="tab" aria-selected="false">
-              <span class="pillar-num">II</span>
-              <span class="pillar-label">Materialidade</span>
-            </button>
-            <button type="button" class="pillar-tab" data-pillar="proporcao" role="tab" aria-selected="false">
-              <span class="pillar-num">III</span>
-              <span class="pillar-label">Proporção</span>
-            </button>
-            <button type="button" class="pillar-tab" data-pillar="paisagem" role="tab" aria-selected="false">
-              <span class="pillar-num">IV</span>
-              <span class="pillar-label">Paisagem</span>
-            </button>
-          </div>
+        <div class="property-grid" id="propertyGrid">
+          <!-- Cards injetados pelo app.js -->
+        </div>
 
-          <div class="pillar-stage" id="pillarStage" aria-live="polite">
-            <p class="pillar-stage-tag" id="pillarTag">ORIENTAÇÃO SOLAR &amp; CONFORTO TÉRMICO</p>
-            <h3 class="pillar-stage-title" id="pillarTitle">A luz como matéria estrutural.</h3>
-            <p class="pillar-stage-desc" id="pillarDesc">
-              Selecionamos projetos cuja implantação privilegia ventilação cruzada, beirais profundos e insolação matinal filtrada — reduzindo carga térmica e desenhando sombras vivas ao longo do dia.
-            </p>
-            <div class="pillar-specs" id="pillarSpecs">
-              <span>Beirais de 2,4 m a 4,0 m</span>
-              <span>Esquadrias piso-teto termoacústicas</span>
-              <span>Iluminação cênica 2700K</span>
-            </div>
+        <div class="empty-state" id="catalogEmpty" hidden>
+          <h3>Nenhum imóvel encontrado com esses filtros</h3>
+          <p>Ajuste a seleção acima ou fale com nossa curadoria para acessar imóveis off-market fora do portal.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn-gold" id="resetFiltersBtn">Limpar filtros</button>
+            <button type="button" class="btn-outline" id="emptyVisitBtn">Falar com consultor</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 05: SIMULAÇÃO PRIVADA DE FINANCIAMENTO (SAC / PRICE) -->
-    <section class="simulator-section" id="simulador" data-theme="dark">
+    <!-- TOUR INTERATIVO ARQUITETÔNICO COM 4 HOTSPOTS CLICÁVEIS -->
+    <section class="section tour-section" id="tour">
       <div class="container">
-        <div class="sim-header">
-          <p class="section-kicker">SIMULAÇÃO PRIVADA</p>
-          <h2 class="section-title">Planejamento financeiro <em>sob medida.</em></h2>
-          <p class="sim-lead">Escolha uma residência do acervo ou ajuste o valor do patrimônio para simular parcelas nos sistemas SAC ou Price.</p>
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">PADRÃO CONSTRUTIVO VALMORA</span>
+            <h2 class="section-title">Tour interativo da <em>arquitetura</em></h2>
+          </div>
+          <p class="section-lead">Toque nos pontos iluminados sobre a residência para inspecionar acabamentos, conforto térmico e diferenciais de engenharia.</p>
         </div>
 
-        <div class="sim-presets" id="simPresets" aria-label="Atalhos de valor por residência">
-          <!-- Preenchido dinamicamente pelo app.js -->
+        <div class="tour-grid" data-reveal>
+          <div class="tour-stage">
+            <picture>
+              <source srcset="assets/img/tour-interativo.webp" type="image/webp" />
+              <img src="assets/img/tour-interativo.jpg" alt="Residência moderna de alto padrão em luz natural com piscina e jardim tropical" width="1344" height="756" loading="lazy" decoding="async" />
+            </picture>
+
+            <button type="button" class="hotspot is-active" style="left: 34%; top: 24%;" data-hotspot="beiral" aria-label="Inspecionar Beiral em Concreto e Iluminação">
+              <span class="hotspot-dot"></span>
+            </button>
+            <button type="button" class="hotspot" style="left: 56%; top: 44%;" data-hotspot="living" aria-label="Inspecionar Living Integrado em Vidro">
+              <span class="hotspot-dot"></span>
+            </button>
+            <button type="button" class="hotspot" style="left: 72%; top: 76%;" data-hotspot="piscina" aria-label="Inspecionar Piscina Raia e Deck">
+              <span class="hotspot-dot"></span>
+            </button>
+            <button type="button" class="hotspot" style="left: 14%; top: 68%;" data-hotspot="jardim" aria-label="Inspecionar Jardim Tropical Privativo">
+              <span class="hotspot-dot"></span>
+            </button>
+          </div>
+
+          <aside class="tour-card" aria-live="polite">
+            <div class="tour-pills" role="tablist" aria-label="Pontos do tour">
+              <button type="button" class="tour-pill is-active" data-hotspot="beiral" role="tab" aria-selected="true">Beiral &amp; Luz</button>
+              <button type="button" class="tour-pill" data-hotspot="living" role="tab" aria-selected="false">Living Vidro</button>
+              <button type="button" class="tour-pill" data-hotspot="piscina" role="tab" aria-selected="false">Piscina Raia</button>
+              <button type="button" class="tour-pill" data-hotspot="jardim" role="tab" aria-selected="false">Paisagismo</button>
+            </div>
+
+            <span class="tour-kicker" id="tourKicker">CONFORTO TÉRMICO &amp; ESTRUTURA</span>
+            <h3 class="tour-title" id="tourTitle">Beiral em concreto aparente &amp; luz linear</h3>
+            <p class="tour-desc" id="tourDesc">Balanço estrutural de 3,2 metros com forro ripado em madeira nobre e iluminação cênica 2700K embutida, garantindo sombra constante no clima de Imperatriz.</p>
+
+            <ul class="tour-specs" id="tourSpecs">
+              <li>Redução de até 6°C na incidência solar direta</li>
+              <li>Concreto arquitetônico com proteção hidrofugante</li>
+              <li>Automação de cenas noturnas via aplicativo</li>
+            </ul>
+
+            <button type="button" class="btn-gold btn-sheen tour-cta" id="tourVisitBtn">
+              Agendar visita neste padrão
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAIRROS NOBRES DE IMPERATRIZ – MA (FILTRO EM 1 TOQUE) -->
+    <section class="section neighborhoods-section" id="bairros">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">INTELIGÊNCIA GEOGRÁFICA</span>
+            <h2 class="section-title">Bairros nobres de <em>Imperatriz</em></h2>
+          </div>
+          <p class="section-lead">Toque em qualquer região para filtrar automaticamente o catálogo pelos imóveis disponíveis.</p>
         </div>
 
-        <div class="sim-grid">
+        <div class="neighborhood-grid" id="neighborhoodGrid" data-reveal>
+          <!-- Cards gerados com R$/m² médio calculado do catálogo -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR DE FINANCIAMENTO IMOBILIÁRIO (SAC / PRICE) -->
+    <section class="section simulator-section" id="simulador">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">PLANEJAMENTO PATRIMONIAL</span>
+            <h2 class="section-title">Simulador de <em>financiamento</em></h2>
+          </div>
+          <p class="section-lead">Selecione um imóvel da carteira ou ajuste os valores para estimar parcelas nos sistemas SAC ou Price.</p>
+        </div>
+
+        <div class="sim-presets" id="simPresets" aria-label="Selecionar imóvel para simular"></div>
+
+        <div class="sim-grid" data-reveal>
           <div class="sim-controls">
             <div class="sim-field">
               <div class="sim-field-top">
@@ -311,7 +366,7 @@
 
             <div class="sim-field">
               <div class="sim-field-top">
-                <label for="simYears">Prazo de financiamento</label>
+                <label for="simYears">Prazo</label>
                 <strong id="simYearsOut">25 anos (300 meses)</strong>
               </div>
               <input type="range" id="simYears" min="10" max="35" step="5" value="25" />
@@ -319,14 +374,14 @@
 
             <div class="sim-field">
               <div class="sim-field-top">
-                <label for="simRate">Taxa anual estimada (Private Banking)</label>
-                <strong id="simRateOut">10,4% a.a.</strong>
+                <label for="simRate">Taxa anual estimada</label>
+                <strong id="simRateOut">10,2% a.a.</strong>
               </div>
-              <input type="range" id="simRate" min="9.0" max="12.5" step="0.1" value="10.4" />
+              <input type="range" id="simRate" min="8.8" max="12.5" step="0.1" value="10.2" />
             </div>
 
             <div class="sim-system">
-              <span class="sim-system-label">Sistema de amortização</span>
+              <span class="sim-system-label">Modalidade</span>
               <div class="sim-toggle" role="group" aria-label="Sistema de amortização">
                 <button type="button" class="sim-toggle-btn is-active" data-system="SAC">SAC (Decrescente)</button>
                 <button type="button" class="sim-toggle-btn" data-system="PRICE">Price (Fixa)</button>
@@ -335,188 +390,83 @@
           </div>
 
           <aside class="sim-summary" aria-live="polite">
-            <span class="sim-summary-kicker" id="simSelectedName">Referência: Casa Mirante do Rio</span>
-            <div class="sim-primary-readout">
-              <span class="sim-readout-label" id="simFirstLabel">Primeira parcela estimada</span>
-              <strong class="sim-readout-value" id="simFirstOut">R$ 55.176</strong>
+            <span class="sim-ref" id="simSelectedName">Referência: Casa Mirante do Rio</span>
+            <div class="sim-main-num">
+              <span id="simFirstLabel">Primeira parcela estimada (SAC)</span>
+              <strong id="simFirstOut">R$ 54.426</strong>
             </div>
 
             <dl class="sim-breakdown">
-              <div>
-                <dt>Valor financiado</dt>
-                <dd id="simFinancedOut">R$ 4.760.000</dd>
-              </div>
-              <div>
-                <dt>Última parcela estimada</dt>
-                <dd id="simLastOut">R$ 16.000</dd>
-              </div>
-              <div>
-                <dt>Entrada prevista</dt>
-                <dd id="simSummaryDownOut">R$ 2.040.000</dd>
-              </div>
+              <div><dt>Valor financiado</dt><dd id="simFinancedOut">R$ 4.760.000</dd></div>
+              <div><dt>Última parcela estimada</dt><dd id="simLastOut">R$ 15.998</dd></div>
+              <div><dt>Renda familiar sugerida</dt><dd id="simIncomeOut">R$ 181.420</dd></div>
             </dl>
 
-            <p class="sim-disclaimer">Estimativa referencial sem seguros MIP/DFI. Condições finais sujeitas à aprovação de crédito.</p>
-
-            <button type="button" class="btn-editorial-primary sim-wa-btn" id="simSendWhatsApp">
-              Enviar simulação ao consultor
+            <p class="sim-note">Estimativa referencial sem seguros MIP/DFI ou ITBI. Sujeita à análise de crédito bancário.</p>
+            <button type="button" class="btn-gold btn-sheen btn-full" id="simSendWhatsApp">
+              Enviar simulação no WhatsApp
             </button>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 06: METODOLOGIA EM GRAFITE ESCURO (04 · EXPERTISE) -->
-    <section class="expertise-section" id="expertise" data-theme="dark">
-      <div class="container">
-        <div class="expertise-head">
-          <p class="section-kicker">04 · EXPERTISE</p>
-          <h2 class="section-title">Como conduzimos <em>cada conquista.</em></h2>
-        </div>
-
-        <div class="expertise-list">
-          <article class="expertise-row is-open">
-            <button type="button" class="expertise-trigger" aria-expanded="true">
-              <span class="expertise-index">I</span>
-              <span class="expertise-name">Curadoria &amp; Acesso Off-Market</span>
-              <span class="expertise-icon" aria-hidden="true"></span>
-            </button>
-            <div class="expertise-panel">
-              <p>Mapeamento confidencial de residências que não circulam em anúncios abertos, cruzando arquitetura, incidência solar, vizinhança e potencial de valorização patrimonial em Imperatriz e região.</p>
-            </div>
-          </article>
-
-          <article class="expertise-row">
-            <button type="button" class="expertise-trigger" aria-expanded="false">
-              <span class="expertise-index">II</span>
-              <span class="expertise-name">Diligência Jurídica &amp; Registral</span>
-              <span class="expertise-icon" aria-hidden="true"></span>
-            </button>
-            <div class="expertise-panel" hidden>
-              <p>Auditoria completa de matrículas, certidões vintenárias, habite-se, regularidade fiscal e documentação de incorporação antes de qualquer assinatura de proposta.</p>
-            </div>
-          </article>
-
-          <article class="expertise-row">
-            <button type="button" class="expertise-trigger" aria-expanded="false">
-              <span class="expertise-index">III</span>
-              <span class="expertise-name">Negociação Sob Sigilo</span>
-              <span class="expertise-icon" aria-hidden="true"></span>
-            </button>
-            <div class="expertise-panel" hidden>
-              <p>Condução direta entre comprador e proprietário com confidencialidade patrimonial, estruturação de permutas seletivas e alinhamento junto a mesas de crédito Private.</p>
-            </div>
-          </article>
-
-          <article class="expertise-row">
-            <button type="button" class="expertise-trigger" aria-expanded="false">
-              <span class="expertise-index">IV</span>
-              <span class="expertise-name">Escrituração &amp; Entrega de Chaves</span>
-              <span class="expertise-icon" aria-hidden="true"></span>
-            </button>
-            <div class="expertise-panel" hidden>
-              <p>Acompanhamento presencial em cartório, transferência de titularidades e suporte pós-aquisição com arquitetos e engenheiros parceiros para personalização do imóvel.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAPÍTULO 07: FACHADA NOTURNA ILUMINADA — INICIE UMA CONVERSA PRIVADA -->
-    <section class="contact-section" id="contato" data-theme="dark">
-      <div class="contact-bg" aria-hidden="true">
+    <!-- BANNER CAPTAÇÃO DE PROPRIETÁRIOS (AVALIE OU ANUNCIE SEU IMÓVEL) -->
+    <section class="owner-banner" id="anuncie">
+      <div class="owner-bg" aria-hidden="true">
         <picture>
-          <source srcset="assets/img/fachada-noturna.webp" type="image/webp" />
-          <img src="assets/img/fachada-noturna.jpg" alt="Fachada residencial contemporânea iluminada ao crepúsculo sobre espelho d'água" width="1344" height="756" loading="lazy" />
+          <source srcset="assets/img/arquitetura-pilares.webp" type="image/webp" />
+          <img src="assets/img/arquitetura-pilares.jpg" alt="Pátio residencial em concreto aparente e travertino" width="1344" height="756" loading="lazy" decoding="async" />
         </picture>
-        <div class="contact-scrim"></div>
+        <div class="owner-scrim"></div>
       </div>
 
-      <div class="container contact-grid">
-        <div class="contact-editorial">
-          <p class="section-kicker">ATENDIMENTO CONFIDENCIAL</p>
-          <h2 class="contact-title">Inicie uma conversa <em>privada.</em></h2>
-          <p class="contact-sub">
-            Visitas particulares são agendadas individualmente com nossa diretoria de curadoria. Compartilhe seu perfil ou fale diretamente pelo WhatsApp.
-          </p>
-          <div class="contact-director">
-            <strong>Eduardo Alencar</strong>
-            <span>Diretor de Curadoria · CRECI-MA J-1048</span>
-          </div>
+      <div class="container owner-content" data-reveal>
+        <div class="owner-copy">
+          <span class="section-kicker">CAPTAÇÃO PRIVATIVA · PROPRIETÁRIOS</span>
+          <h2 class="section-title">Quer vender ou avaliar seu imóvel com <em>sigilo absoluto?</em></h2>
+          <p>Produção fotográfica editorial, compradores pré-qualificados e opção de comercialização off-market sem expor sua residência em portais abertos.</p>
         </div>
-
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="form-row">
-            <label for="leadName">Seu nome</label>
-            <input type="text" id="leadName" name="name" placeholder="Ex.: Ricardo Mendes" autocomplete="name" required />
-          </div>
-
-          <div class="form-row">
-            <label for="leadGoal">Objetivo</label>
-            <select id="leadGoal" name="goal">
-              <option value="Aquisição de residência">Aquisição de residência</option>
-              <option value="Acesso ao acervo off-market">Acesso ao acervo off-market</option>
-              <option value="Venda confidencial do meu imóvel">Venda confidencial do meu imóvel</option>
-              <option value="Agendamento de visita privada">Agendamento de visita privada</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="leadBudget">Faixa patrimonial</label>
-            <select id="leadBudget" name="budget">
-              <option value="R$ 2M a R$ 4M">R$ 2M a R$ 4M</option>
-              <option value="R$ 4M a R$ 7M" selected>R$ 4M a R$ 7M</option>
-              <option value="R$ 7M a R$ 12M">R$ 7M a R$ 12M</option>
-              <option value="Acima de R$ 12M">Acima de R$ 12M</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="leadNotes">Preferências (opcional)</label>
-            <textarea id="leadNotes" name="notes" rows="2" placeholder="Condomínio, vista para o rio, número de suítes..."></textarea>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn-editorial-primary form-submit">
-              Continuar no WhatsApp
-            </button>
-            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-          </div>
-        </form>
+        <div class="owner-actions">
+          <button type="button" class="btn-gold btn-sheen" id="openEvaluateBannerBtn">Solicitar Avaliação Gratuita</button>
+          <a href="https://wa.me/5599984731371?text=Ol%C3%A1%2C%20sou%20propriet%C3%A1rio%20e%20gostaria%20de%20conversar%20sobre%20a%20venda%20do%20meu%20im%C3%B3vel%20com%20a%20VALMORA." target="_blank" rel="noopener noreferrer" class="btn-outline">
+            WhatsApp Direto · (99) 98473-1371
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- RODAPÉ CORPORATIVO EM 4 COLUNAS + MINI-MAPA IMPERATRIZ – MA -->
-  <footer class="site-footer" data-theme="dark">
+  <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col">
         <div class="footer-brand">
           <img src="assets/img/logo-valmora.svg" alt="" width="28" height="28" />
           <span>VALMORA</span>
         </div>
-        <p class="footer-legal-copy">
+        <p class="footer-meta">
           Valmora Negócios Imobiliários Ltda.<br />
           CNPJ 54.819.203/0001-64<br />
           CRECI-MA J-1048
         </p>
-        <p class="footer-director">Diretoria: Eduardo Alencar</p>
+        <p class="footer-meta">Diretoria de Curadoria: Eduardo Alencar</p>
       </div>
 
       <div class="footer-col">
-        <h3 class="footer-heading">Navegação</h3>
+        <h3 class="footer-heading">Acesso Rápido</h3>
         <ul class="footer-links">
-          <li><a href="#manifesto">O Manifesto</a></li>
-          <li><a href="#acervo">Acervo Privado</a></li>
-          <li><a href="#arquitetura">Pilares Arquitetônicos</a></li>
+          <li><a href="#catalogo">Imóveis em Destaque</a></li>
+          <li><a href="#tour">Tour Interativo</a></li>
+          <li><a href="#bairros">Bairros Nobres</a></li>
           <li><a href="#simulador">Simulador de Financiamento</a></li>
-          <li><a href="#expertise">Metodologia</a></li>
+          <li><button type="button" class="footer-text-btn" id="footerEvaluateBtn">Anunciar meu Imóvel</button></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h3 class="footer-heading">Escritório &amp; Contato</h3>
-        <address class="footer-address">
+        <h3 class="footer-heading">Escritório &amp; Atendimento</h3>
+        <address class="footer-meta">
           Av. Getúlio Vargas, 1850 · Sala 1204<br />
           Centro · Imperatriz – MA · CEP 65903-280
         </address>
@@ -551,60 +501,191 @@
 
     <div class="container footer-bottom">
       <span>&copy; 2026 VALMORA Negócios Imobiliários. Todos os direitos reservados.</span>
-      <button type="button" class="lgpd-trigger" id="lgpdOpen">Privacidade &amp; LGPD</button>
+      <button type="button" class="lgpd-trigger" id="lgpdOpenBtn">Privacidade &amp; LGPD</button>
     </div>
   </footer>
 
-  <!-- MODAL DOSSIÊ ARQUITETÔNICO SPLIT (RESIDÊNCIA) -->
+  <!-- BARRA FLUTUANTE DO COMPARADOR (EXIBIDA AO SELECIONAR >= 1 IMÓVEL) -->
+  <div class="compare-dock" id="compareDock" hidden>
+    <div class="compare-dock-info">
+      <span class="compare-dock-count" id="compareDockText">1 imóvel selecionado</span>
+      <button type="button" class="compare-clear-btn" id="compareClearBtn">Limpar</button>
+    </div>
+    <button type="button" class="btn-gold compare-open-btn" id="openCompareBtn">Comparar agora</button>
+  </div>
+
+  <!-- TOAST DE FEEDBACK IMEDIATO -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- MODAL 1: DOSSIÊ COMPLETO DO IMÓVEL (COM ABAS) -->
   <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" hidden>
-    <div class="dossier-dialog">
-      <button type="button" class="modal-close" id="dossierClose" aria-label="Fechar dossiê">&times;</button>
+    <div class="modal-dialog dossier-dialog">
+      <button type="button" class="modal-close" data-close-modal="dossierModal" aria-label="Fechar dossiê">&times;</button>
       <div class="dossier-media">
         <picture>
-          <source id="dossierWebp" srcset="" type="image/webp" />
-          <img id="dossierImg" src="" alt="" />
+          <source id="dossierWebp" type="image/webp" />
+          <img id="dossierImg" alt="" decoding="async" />
         </picture>
-        <span class="dossier-roman" id="dossierRoman">I</span>
+        <span class="dossier-status-badge" id="dossierStatus"></span>
       </div>
       <div class="dossier-body">
-        <p class="dossier-kicker" id="dossierLocation"></p>
-        <h3 class="dossier-title" id="dossierTitle"></h3>
-        <p class="dossier-price" id="dossierPrice"></p>
-        <p class="dossier-desc" id="dossierDesc"></p>
+        <div class="dossier-head">
+          <span class="dossier-kicker" id="dossierLocation"></span>
+          <h3 class="dossier-title" id="dossierTitle"></h3>
+          <div class="dossier-price-row">
+            <strong class="dossier-price" id="dossierPrice"></strong>
+            <span class="dossier-sqm" id="dossierSqm"></span>
+          </div>
+        </div>
 
-        <dl class="dossier-specs" id="dossierSpecs"></dl>
+        <div class="dossier-tabs" role="tablist" aria-label="Seções do dossiê">
+          <button type="button" class="dossier-tab is-active" data-dtab="overview" role="tab" aria-selected="true">Visão Geral</button>
+          <button type="button" class="dossier-tab" data-dtab="specs" role="tab" aria-selected="false">Ficha Técnica</button>
+          <button type="button" class="dossier-tab" data-dtab="costs" role="tab" aria-selected="false">Custos &amp; m²</button>
+        </div>
 
-        <div class="dossier-materials">
-          <span class="dossier-sublabel">Destaques arquitetônicos</span>
-          <ul id="dossierHighlights"></ul>
+        <div class="dossier-tabpanel" id="dtabOverview">
+          <p class="dossier-desc" id="dossierDesc"></p>
+          <dl class="dossier-kpis" id="dossierKpis"></dl>
+          <ul class="dossier-highlights" id="dossierHighlights"></ul>
+        </div>
+
+        <div class="dossier-tabpanel" id="dtabSpecs" hidden>
+          <dl class="dossier-specs-list" id="dossierSpecsList"></dl>
+        </div>
+
+        <div class="dossier-tabpanel" id="dtabCosts" hidden>
+          <dl class="dossier-specs-list" id="dossierCostsList"></dl>
         </div>
 
         <div class="dossier-actions">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial-primary" id="dossierWaBtn">
-            Agendar Visita Privada
-          </a>
-          <button type="button" class="btn-editorial-ghost dark-btn" id="dossierSimBtn">
-            Simular Financiamento
-          </button>
+          <button type="button" class="btn-gold btn-sheen" id="dossierVisitBtn">Agendar Visita</button>
+          <button type="button" class="btn-outline" id="dossierSimBtn">Simular</button>
+          <button type="button" class="btn-icon-pill" id="dossierFavBtn">Salvar</button>
+          <button type="button" class="btn-icon-pill" id="dossierCmpBtn">Comparar</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL POLÍTICA DE PRIVACIDADE & LGPD -->
-  <div class="modal-backdrop" id="lgpdModal" role="dialog" aria-modal="true" aria-labelledby="lgpdTitle" hidden>
-    <div class="lgpd-dialog">
-      <button type="button" class="modal-close" id="lgpdClose" aria-label="Fechar aviso de privacidade">&times;</button>
-      <p class="section-kicker">CONFORMIDADE LGPD · LEI 13.709/2018</p>
-      <h3 class="lgpd-title" id="lgpdTitle">Privacidade &amp; Sigilo Patrimonial</h3>
-      <div class="lgpd-copy">
-        <p>A <strong>Valmora Negócios Imobiliários Ltda.</strong> (CNPJ 54.819.203/0001-64 · CRECI-MA J-1048) trata os dados fornecidos neste portal exclusivamente para atendimento imobiliário personalizado e agendamento de visitas privadas.</p>
-        <p>As informações preenchidas no formulário de contato ou no simulador não são comercializadas, compartilhadas com terceiros ou armazenadas em servidores externos sem consentimento expresso: ao acionar o atendimento, a mensagem é composta diretamente no seu aplicativo WhatsApp.</p>
-        <p>Para exercer seus direitos de acesso, correção ou eliminação de dados previstos na Lei Geral de Proteção de Dados, entre em contato pelo canal <strong>privado@valmora.com.br</strong> ou pelo WhatsApp <strong>(99) 98473-1371</strong>.</p>
+  <!-- MODAL 2: COMPARADOR LADO A LADO -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle" hidden>
+    <div class="modal-dialog compare-dialog">
+      <button type="button" class="modal-close" data-close-modal="compareModal" aria-label="Fechar comparador">&times;</button>
+      <div class="modal-head-block">
+        <span class="section-kicker">ANÁLISE LADO A LADO</span>
+        <h3 class="modal-title" id="compareTitle">Comparador de Imóveis</h3>
+      </div>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: AGENDAR VISITA PRIVADA -->
+  <div class="modal-backdrop" id="visitModal" role="dialog" aria-modal="true" aria-labelledby="visitTitle" hidden>
+    <div class="modal-dialog form-dialog">
+      <button type="button" class="modal-close" data-close-modal="visitModal" aria-label="Fechar agendamento">&times;</button>
+      <span class="section-kicker">ATENDIMENTO INDIVIDUAL</span>
+      <h3 class="modal-title" id="visitTitle">Agendar Visita Privada</h3>
+      <form class="modal-form" id="visitForm" novalidate>
+        <div class="form-row">
+          <label for="visitProperty">Imóvel de interesse</label>
+          <select id="visitProperty"></select>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="visitDate">Data preferida</label>
+            <input type="date" id="visitDate" required />
+          </div>
+          <div class="form-row">
+            <label for="visitShift">Turno</label>
+            <select id="visitShift">
+              <option value="Manhã (08h30 às 11h30)">Manhã (08h30 – 11h30)</option>
+              <option value="Tarde (14h às 17h30)" selected>Tarde (14h – 17h30)</option>
+              <option value="Fim de tarde (17h30 às 19h)">Fim de tarde (17h30 – 19h)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Modalidade</label>
+          <div class="seg-toggle" role="group" aria-label="Modalidade da visita">
+            <button type="button" class="seg-btn is-active" data-visit-mode="Presencial">Presencial</button>
+            <button type="button" class="seg-btn" data-visit-mode="Tour por Vídeo ao Vivo">Vídeo ao Vivo</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="visitName">Seu nome</label>
+          <input type="text" id="visitName" placeholder="Ex.: Marcelo Nogueira" autocomplete="name" required />
+        </div>
+        <button type="submit" class="btn-gold btn-sheen btn-full">Confirmar no WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: MEUS FAVORITOS (DRAWER LATERAL) -->
+  <div class="modal-backdrop modal-drawer-wrap" id="favoritesModal" role="dialog" aria-modal="true" aria-labelledby="favoritesTitle" hidden>
+    <div class="modal-dialog drawer-dialog">
+      <button type="button" class="modal-close" data-close-modal="favoritesModal" aria-label="Fechar favoritos">&times;</button>
+      <div class="modal-head-block">
+        <span class="section-kicker">SUA SELEÇÃO</span>
+        <h3 class="modal-title" id="favoritesTitle">Imóveis Salvos</h3>
+      </div>
+      <div class="favorites-list" id="favoritesList"></div>
+      <div class="drawer-footer" id="favoritesFooter" hidden>
+        <button type="button" class="btn-outline btn-full" id="favCompareAllBtn">Comparar salvos</button>
+        <button type="button" class="btn-gold btn-sheen btn-full" id="favSendWaBtn">Enviar lista no WhatsApp</button>
       </div>
     </div>
   </div>
 
-  <script src="assets/js/app.js?v=1" defer></script>
+  <!-- MODAL 5: AVALIAR / ANUNCIAR MEU IMÓVEL -->
+  <div class="modal-backdrop" id="evaluateModal" role="dialog" aria-modal="true" aria-labelledby="evaluateTitle" hidden>
+    <div class="modal-dialog form-dialog">
+      <button type="button" class="modal-close" data-close-modal="evaluateModal" aria-label="Fechar avaliação">&times;</button>
+      <span class="section-kicker">CAPTAÇÃO SIGILOSA</span>
+      <h3 class="modal-title" id="evaluateTitle">Avaliar ou Anunciar Imóvel</h3>
+      <form class="modal-form" id="evaluateForm" novalidate>
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="evalType">Tipo</label>
+            <select id="evalType">
+              <option value="Casa em Condomínio">Casa em Condomínio</option>
+              <option value="Residência Beira-Rio">Residência Beira-Rio</option>
+              <option value="Cobertura / Apartamento">Cobertura / Apartamento</option>
+              <option value="Terreno / Área Nobre">Terreno / Área Nobre</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="evalArea">Área aprox. (m²)</label>
+            <input type="number" id="evalArea" placeholder="Ex.: 480" min="50" max="20000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="evalNeighborhood">Bairro ou Condomínio</label>
+          <input type="text" id="evalNeighborhood" placeholder="Ex.: Reserva Imperial, Imperatriz – MA" required />
+        </div>
+        <div class="form-row">
+          <label for="evalOwnerName">Seu nome</label>
+          <input type="text" id="evalOwnerName" placeholder="Ex.: Patrícia Lima" autocomplete="name" required />
+        </div>
+        <button type="submit" class="btn-gold btn-sheen btn-full">Solicitar Avaliação no WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: PRIVACIDADE & LGPD -->
+  <div class="modal-backdrop" id="lgpdModal" role="dialog" aria-modal="true" aria-labelledby="lgpdTitle" hidden>
+    <div class="modal-dialog form-dialog">
+      <button type="button" class="modal-close" data-close-modal="lgpdModal" aria-label="Fechar privacidade">&times;</button>
+      <span class="section-kicker">LEI 13.709/2018 · LGPD</span>
+      <h3 class="modal-title" id="lgpdTitle">Privacidade &amp; Sigilo Patrimonial</h3>
+      <div class="lgpd-copy">
+        <p>A <strong>Valmora Negócios Imobiliários Ltda.</strong> (CNPJ 54.819.203/0001-64 · CRECI-MA J-1048) utiliza os dados informados exclusivamente para atendimento imobiliário sob demanda.</p>
+        <p>Sua lista de imóveis salvos fica armazenada localmente apenas no seu próprio navegador. Nenhuma informação é vendida ou compartilhada com terceiros.</p>
+        <p>Canal do encarregado de dados: <strong>privado@valmora.com.br</strong> · WhatsApp <strong>(99) 98473-1371</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js?v=2" defer></script>
 </body>
 </html>
