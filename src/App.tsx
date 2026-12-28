@@ -10,12 +10,22 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
+  FileCheck2,
   Heart,
+  KeyRound,
+  Layers,
+  Lock,
+  MapPin,
+  Maximize2,
   Menu,
   MessageCircle,
+  Scale,
+  ShieldCheck,
   Sparkles,
+  Sun,
   SunMoon,
   Trash2,
+  Trees,
   X,
 } from "lucide-react";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
@@ -68,6 +78,9 @@ const MOBILE_NAV = [
   { label: "Simulação", href: "#simulador" },
   { label: "Expertise", href: "#expertise" },
 ];
+
+const PILLAR_ICONS = [Sun, Layers, Maximize2, Trees];
+const EXPERTISE_ICONS = [KeyRound, Scale, Lock, FileCheck2];
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
@@ -434,7 +447,7 @@ export default function App() {
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Abrir menu"
-                className="lg:hidden inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 backdrop-blur-md px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] text-[#F6F3EE]"
+                className="lg:hidden inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 backdrop-blur-md px-3.5 py-2 text-xs sm:text-[13px] font-medium uppercase tracking-[0.18em] text-[#F6F3EE]"
               >
                 <span>Menu</span>
                 <Menu className="w-4 h-4 text-[#C8A97E]" />
@@ -524,7 +537,7 @@ export default function App() {
                     exit="exit"
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <p className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#C8A97E] mb-3">
+                    <p className="text-[13px] sm:text-sm font-medium uppercase tracking-[0.2em] text-[#C8A97E] mb-3">
                       {activeHero.kicker}
                     </p>
                     <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight leading-[1.02] text-[#F6F3EE]">
@@ -626,7 +639,7 @@ export default function App() {
             FAIXA ARQUITETÔNICA TRANSVERSAL
         =============================================================== */}
         <div className="border-y border-white/10 bg-[#111113] py-4 overflow-hidden select-none">
-          <div className="valmora-ribbon-track items-center gap-10 text-[11px] tracking-[0.28em] text-[#F6F3EE]/60 uppercase">
+          <div className="valmora-ribbon-track items-center gap-10 text-xs font-medium tracking-[0.28em] text-[#F6F3EE]/60 uppercase">
             {[0, 1].map((dup) => (
               <div key={dup} className="flex items-center gap-10 pr-10">
                 {RIBBON_ITEMS.map((item) => (
@@ -645,8 +658,9 @@ export default function App() {
         =============================================================== */}
         <section id="manifesto" className="py-20 sm:py-28 bg-[#F6F3EE] text-[#121214]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#8C6D46] mb-6">
-              01 · MANIFESTO
+            <p className="inline-flex items-center gap-2 text-[13px] sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#8C6D46] mb-6">
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>Manifesto</span>
             </p>
             <p className="font-serif text-3xl sm:text-4xl lg:text-[2.95rem] font-normal leading-[1.22] text-[#121214]">
               Um imóvel extraordinário não se mede em metros quadrados. Mede-se em luz, em
@@ -692,8 +706,9 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.26em] text-[#C8A97E] mb-3">
-                  02 · ACERVO
+                <p className="inline-flex items-center gap-2 text-[13px] sm:text-sm font-medium uppercase tracking-[0.2em] text-[#C8A97E] mb-3">
+                  <Building2 className="w-4 h-4 shrink-0" />
+                  <span>Acervo Privado</span>
                 </p>
                 <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#F6F3EE]">
                   Residências de <em className="italic text-[#E8D5B7]">assinatura.</em>
@@ -775,8 +790,9 @@ export default function App() {
                       <div className="absolute inset-0 bg-gradient-to-t from-[#121215] via-transparent to-black/25" />
                     </button>
 
-                    <span className="absolute top-4 left-4 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3 py-1 font-serif text-sm text-[#C8A97E]">
-                      {res.roman} · {res.categoryLabel}
+                    <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3.5 py-1 text-[13px] font-medium text-[#E8D5B7]">
+                      <MapPin className="w-3.5 h-3.5 text-[#C8A97E]" />
+                      <span>{res.categoryLabel}</span>
                     </span>
 
                     <button
@@ -796,7 +812,7 @@ export default function App() {
                   </div>
 
                   <div className="p-5 sm:p-6 flex flex-col flex-1">
-                    <div className="text-[11px] uppercase tracking-[0.16em] text-[#C8A97E]">
+                    <div className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.15em] text-[#C8A97E]">
                       {res.location}
                     </div>
                     <h3 className="font-serif text-2xl sm:text-[1.7rem] font-normal text-[#F6F3EE] mt-1">
@@ -852,8 +868,9 @@ export default function App() {
           <ContainerScroll
             titleComponent={
               <div className="px-4 mb-6">
-                <p className="text-[11px] uppercase tracking-[0.26em] text-[#C8A97E] mb-3">
-                  03 · DIA &amp; NOITE
+                <p className="inline-flex items-center justify-center gap-2 text-[13px] sm:text-sm font-medium uppercase tracking-[0.2em] text-[#C8A97E] mb-3">
+                  <SunMoon className="w-4 h-4 shrink-0" />
+                  <span>Dia &amp; Noite</span>
                 </p>
                 <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#F6F3EE]">
                   A mesma residência sob{" "}
@@ -952,7 +969,7 @@ export default function App() {
             </div>
 
             <div className="rounded-3xl border border-white/10 bg-[#121215]/95 p-6 sm:p-7 text-center">
-              <div className="text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
+              <div className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.2em] text-[#C8A97E]">
                 {activeHotspot.kicker}
               </div>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#F6F3EE] mt-2">
@@ -987,8 +1004,9 @@ export default function App() {
 
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-10">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#C8A97E] mb-3">
-                04 · PILARES
+              <p className="inline-flex items-center gap-2 text-[13px] sm:text-sm font-medium uppercase tracking-[0.2em] text-[#C8A97E] mb-3">
+                <Compass className="w-4 h-4 shrink-0" />
+                <span>Pilares</span>
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#F6F3EE]">
                 Quatro critérios que definem{" "}
@@ -998,23 +1016,24 @@ export default function App() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-2.5">
-                {PILLARS.map((pillar) => {
+                {PILLARS.map((pillar, idx) => {
                   const active = pillar.key === activePillar.key;
+                  const PillarIcon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
                   return (
                     <button
                       key={pillar.key}
                       type="button"
                       onClick={() => setActivePillarKey(pillar.key)}
-                      className={`flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all ${
+                      className={`flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all ${
                         active
                           ? "border-[#C8A97E] bg-[#C8A97E]/15 text-[#F6F3EE]"
                           : "border-white/12 bg-black/50 text-[#F6F3EE]/65 hover:border-white/30"
                       }`}
                     >
-                      <span className="font-serif text-lg text-[#C8A97E] w-6">
-                        {pillar.roman}
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#C8A97E]/12 text-[#C8A97E]">
+                        <PillarIcon className="w-4 h-4" />
                       </span>
-                      <span className="text-sm font-medium">{pillar.label}</span>
+                      <span className="text-sm sm:text-[15px] font-medium">{pillar.label}</span>
                     </button>
                   );
                 })}
@@ -1030,7 +1049,7 @@ export default function App() {
                     transition={{ duration: 0.25 }}
                     className="space-y-4"
                   >
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#C8A97E]">
+                    <p className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] text-[#C8A97E]">
                       {activePillar.tag}
                     </p>
                     <h3 className="font-serif text-3xl sm:text-4xl text-[#F6F3EE]">
@@ -1065,8 +1084,9 @@ export default function App() {
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-8">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#C8A97E] mb-3">
-                05 · SIMULAÇÃO
+              <p className="inline-flex items-center gap-2 text-[13px] sm:text-sm font-medium uppercase tracking-[0.2em] text-[#C8A97E] mb-3">
+                <Calculator className="w-4 h-4 shrink-0" />
+                <span>Simulação</span>
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#F6F3EE]">
                 Planejamento patrimonial{" "}
@@ -1196,7 +1216,7 @@ export default function App() {
               {/* Summary Card */}
               <aside className="lg:col-span-5 rounded-3xl border border-[#C8A97E]/30 bg-[#121215] p-6 sm:p-8 flex flex-col justify-between">
                 <div className="space-y-5">
-                  <div className="text-[11px] uppercase tracking-[0.18em] text-[#C8A97E]">
+                  <div className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.18em] text-[#C8A97E]">
                     Referência: {simResidenceName}
                   </div>
                   <div>
@@ -1234,7 +1254,7 @@ export default function App() {
                       <dd className="font-medium text-[#F6F3EE] mt-0.5">{simSystem}</dd>
                     </div>
                   </dl>
-                  <p className="text-[11px] text-[#F6F3EE]/45">
+                  <p className="text-xs text-[#F6F3EE]/45">
                     Estimativa referencial sem seguros MIP/DFI. Sujeita à análise bancária.
                   </p>
                 </div>
@@ -1264,8 +1284,9 @@ export default function App() {
         >
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-12">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#C8A97E] mb-3">
-                06 · EXPERTISE
+              <p className="inline-flex items-center gap-2 text-[13px] sm:text-sm font-medium uppercase tracking-[0.2em] text-[#C8A97E] mb-3">
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>Expertise</span>
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl font-light text-[#F6F3EE]">
                 Como conduzimos{" "}
@@ -1276,17 +1297,18 @@ export default function App() {
             <div className="divide-y divide-white/12 border-y border-white/12">
               {EXPERTISE_ITEMS.map((item, idx) => {
                 const open = idx === openExpertiseIdx;
+                const ExpIcon = EXPERTISE_ICONS[idx % EXPERTISE_ICONS.length];
                 return (
-                  <div key={item.roman}>
+                  <div key={item.title}>
                     <button
                       type="button"
                       onClick={() => setOpenExpertiseIdx(open ? -1 : idx)}
                       aria-expanded={open}
                       className="w-full py-6 flex items-center justify-between gap-4 text-left group"
                     >
-                      <div className="flex items-center gap-5">
-                        <span className="font-serif text-xl text-[#C8A97E] w-7">
-                          {item.roman}
+                      <div className="flex items-center gap-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C8A97E]/25 bg-[#C8A97E]/10 text-[#C8A97E]">
+                          <ExpIcon className="w-4 h-4" />
                         </span>
                         <span className="font-serif text-2xl sm:text-3xl text-[#F6F3EE] group-hover:text-[#E8D5B7] transition-colors">
                           {item.title}
@@ -1341,7 +1363,7 @@ export default function App() {
           </div>
 
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#C8A97E]">
+            <p className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.26em] text-[#C8A97E]">
               ATENDIMENTO CONFIDENCIAL
             </p>
             <h2 className="font-serif text-4xl sm:text-6xl font-light text-[#F6F3EE]">
@@ -1417,7 +1439,7 @@ export default function App() {
             >
               <div>
                 <div className="flex items-center justify-between pb-5 border-b border-white/10">
-                  <span className="text-[11px] uppercase tracking-[0.22em] text-[#C8A97E]">
+                  <span className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] text-[#C8A97E]">
                     VALMORA · IMPERATRIZ
                   </span>
                   <button
@@ -1508,14 +1530,15 @@ export default function App() {
                     className="h-full w-full object-cover"
                   />
                 </picture>
-                <span className="absolute bottom-4 left-4 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3.5 py-1 font-serif text-lg text-[#C8A97E]">
-                  {dossierRes.roman}
+                <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3.5 py-1 text-[13px] font-medium text-[#E8D5B7]">
+                  <MapPin className="w-3.5 h-3.5 text-[#C8A97E]" />
+                  <span>{dossierRes.categoryLabel}</span>
                 </span>
               </div>
 
               <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5">
                 <div className="space-y-3">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
+                  <p className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.2em] text-[#C8A97E]">
                     {dossierRes.location}
                   </p>
                   <h3 className="font-serif text-3xl text-[#F6F3EE]">{dossierRes.name}</h3>
@@ -1615,7 +1638,7 @@ export default function App() {
                 <X className="w-4 h-4" />
               </button>
 
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#C8A97E]">
+              <p className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] text-[#C8A97E]">
                 VISITA PRIVADA
               </p>
               <h3 className="font-serif text-3xl text-[#F6F3EE] mt-1">
@@ -1711,7 +1734,7 @@ export default function App() {
               <div className="overflow-y-auto">
                 <div className="flex items-center justify-between pb-4 border-b border-white/10">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
+                    <p className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.2em] text-[#C8A97E]">
                       CURADORIA PESSOAL
                     </p>
                     <h3 className="font-serif text-2xl text-[#F6F3EE]">Seleção Privada</h3>
@@ -1813,7 +1836,7 @@ export default function App() {
                 <X className="w-4 h-4" />
               </button>
 
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#C8A97E]">
+              <p className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.22em] text-[#C8A97E]">
                 ATENDIMENTO CONFIDENCIAL
               </p>
               <h3 className="font-serif text-3xl text-[#F6F3EE] mt-1">
@@ -1919,7 +1942,7 @@ export default function App() {
               >
                 <X className="w-4 h-4" />
               </button>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#C8A97E]">
+              <p className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.2em] text-[#C8A97E]">
                 CONFORMIDADE LGPD · LEI 13.709/2018
               </p>
               <h3 className="font-serif text-3xl text-[#F6F3EE]">
