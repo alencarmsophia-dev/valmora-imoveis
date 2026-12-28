@@ -73,8 +73,70 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Hero state
-  const [heroIdx, setHeroIdx] = useState(0);
+  // Hero state (directional horizontal slide + mobile swipe)
+  const [[heroIdx, heroDir], setHeroState] = useState<[number, number]>([0, 1]);
+  const [heroDragOffset, setHeroDragOffset] = useState(0);
+  const heroTouchRef = useRef<{ x: number; y: number; active: boolean; locked: "x" | "y" | null }>({
+    x: 0,
+    y: 0,
+    active: false,
+    locked: null,
+  });
+
+  const goHero = (nextIndex: number, dir?: number) => {
+    const total = HERO_SCENES.length;
+    const wrapped = ((nextIndex % total) + total) % total;
+    setHeroState(([prev]) => {
+      const computedDir = dir !== undefined ? dir : wrapped >= prev ? 1 : -1;
+      return [wrapped, computedDir];
+    });
+  };
+
+  const stepHero = (delta: number) => {
+    setHeroState(([prev]) => {
+      const total = HERO_SCENES.length;
+      return [((prev + delta) % total + total) % total, delta >= 0 ? 1 : -1];
+    });
+  };
+
+  const onHeroTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    const t = e.touches[0];
+    if (!t) return;
+    heroTouchRef.current = { x: t.clientX, y: t.clientY, active: true, locked: null };
+    setHeroDragOffset(0);
+  };
+
+  const onHeroTouchMove = (e: React.TouchEvent<HTMLElement>) => {
+    const st = heroTouchRef.current;
+    if (!st.active) return;
+    const t = e.touches[0];
+    if (!t) return;
+    const dx = t.clientX - st.x;
+    const dy = t.clientY - st.y;
+    if (!st.locked) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        st.locked = "x";
+      } else if (Math.abs(dy) > 10) {
+        st.locked = "y";
+      }
+    }
+    if (st.locked === "x") {
+      setHeroDragOffset(Math.max(-140, Math.min(140, dx)));
+    }
+  };
+
+  const onHeroTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    const st = heroTouchRef.current;
+    if (!st.active) return;
+    const t = e.changedTouches[0];
+    const dx = t ? t.clientX - st.x : heroDragOffset;
+    const wasHorizontal = st.locked === "x";
+    heroTouchRef.current = { x: 0, y: 0, active: false, locked: null };
+    setHeroDragOffset(0);
+    if (wasHorizontal && Math.abs(dx) > 42) {
+      stepHero(dx < 0 ? 1 : -1);
+    }
+  };
 
   // Saved residences (localStorage)
   const [savedIds, setSavedIds] = useState<string[]>(() => {
@@ -153,13 +215,13 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Auto-cycle Hero every 6.5s
+  // Auto-cycle Hero every 6.5s (resets smoothly after manual swipe or tab click)
   useEffect(() => {
-    const t = window.setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % HERO_SCENES.length);
+    const t = window.setTimeout(() => {
+      stepHero(1);
     }, 6500);
-    return () => window.clearInterval(t);
-  }, []);
+    return () => window.clearTimeout(t);
+  }, [heroIdx]);
 
   // Body scroll lock & Escape handler
   const anyModalOpen =
@@ -386,52 +448,92 @@ export default function App() {
         =============================================================== */}
         <section
           id="hero"
-          className="relative min-h-[100svh] w-full flex flex-col justify-end overflow-hidden bg-[#090909]"
+          onTouchStart={onHeroTouchStart}
+          onTouchMove={onHeroTouchMove}
+          onTouchEnd={onHeroTouchEnd}
+          className="relative min-h-[100svh] w-full flex flex-col justify-end overflow-hidden bg-[#090909] touch-pan-y select-none"
         >
-          {/* Full-bleed Architectural Plates */}
-          <div className="absolute inset-0">
-            <AnimatePresence mode="wait">
+          {/* Full-bleed Architectural Plates — Horizontal Side-by-Side Slide (zero black flash) */}
+          <div
+            className="absolute inset-0 overflow-hidden"
+            style={{
+              transform: heroDragOffset ? `translate3d(${heroDragOffset * 0.35}px, 0, 0)` : undefined,
+              transition: heroDragOffset ? "none" : "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
+            <AnimatePresence initial={false} custom={heroDir}>
               <motion.div
                 key={heroIdx}
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0"
+                custom={heroDir}
+                variants={{
+                  enter: (dir: number) => ({
+                    x: dir > 0 ? "100%" : "-100%",
+                    scale: 1.06,
+                    opacity: 0.92,
+                  }),
+                  center: {
+                    x: "0%",
+                    scale: 1,
+                    opacity: 1,
+                  },
+                  exit: (dir: number) => ({
+                    x: dir > 0 ? "-38%" : "38%",
+                    scale: 0.98,
+                    opacity: 0.35,
+                  }),
+                }}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{
+                  x: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 1.05, ease: [0.22, 1, 0.36, 1] },
+                  opacity: { duration: 0.65, ease: "easeOut" },
+                }}
+                className="absolute inset-0 will-change-transform"
               >
                 <picture>
                   <source srcSet={activeHero.webp} type="image/webp" />
                   <img
                     src={activeHero.jpg}
                     alt={activeHero.alt}
+                    draggable={false}
                     className="h-full w-full object-cover"
                   />
                 </picture>
               </motion.div>
             </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/40 to-[#090909]/35" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/40 to-[#090909]/35" />
           </div>
 
           {/* Hero HUD */}
           <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 pt-32">
             <div className="max-w-3xl space-y-5">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={heroIdx}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.55 }}
-                >
-                  <p className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#C8A97E] mb-3">
-                    {activeHero.kicker}
-                  </p>
-                  <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight leading-[1.02] text-[#F6F3EE]">
-                    {activeHero.titleBefore}
-                    <em className="italic text-[#E8D5B7]">{activeHero.titleEm}</em>
-                  </h1>
-                </motion.div>
-              </AnimatePresence>
+              <div className="overflow-hidden">
+                <AnimatePresence mode="wait" initial={false} custom={heroDir}>
+                  <motion.div
+                    key={heroIdx}
+                    custom={heroDir}
+                    variants={{
+                      enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 44 : -44 }),
+                      center: { opacity: 1, x: 0 },
+                      exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -36 : 36 }),
+                    }}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <p className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#C8A97E] mb-3">
+                      {activeHero.kicker}
+                    </p>
+                    <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight leading-[1.02] text-[#F6F3EE]">
+                      {activeHero.titleBefore}
+                      <em className="italic text-[#E8D5B7]">{activeHero.titleEm}</em>
+                    </h1>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
               {/* Hero CTAs using 100% original #05 LiquidButton & MetalButton */}
               <div className="flex flex-wrap items-center gap-4 pt-3">
@@ -459,33 +561,63 @@ export default function App() {
               </div>
             </div>
 
-            {/* 4-Segment Architectural Scene Rail */}
-            <div
-              className="mt-10 sm:mt-12 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md"
-              role="tablist"
-              aria-label="Cenas arquitetônicas"
-            >
-              {HERO_SCENES.map((scene, idx) => (
+            {/* 4-Segment Architectural Scene Rail + Directional Controls */}
+            <div className="mt-10 sm:mt-12 flex items-center justify-between gap-4 max-w-md">
+              <div
+                className="grid grid-cols-4 gap-2.5 sm:gap-3.5 flex-1"
+                role="tablist"
+                aria-label="Cenas arquitetônicas"
+              >
+                {HERO_SCENES.map((scene, idx) => (
+                  <button
+                    key={scene.kicker}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === heroIdx}
+                    aria-label={`Cena ${idx + 1}`}
+                    onClick={() => goHero(idx)}
+                    className="group py-2 focus:outline-none"
+                  >
+                    <span className="block h-[2px] w-full rounded-full bg-white/25 overflow-hidden">
+                      {idx === heroIdx ? (
+                        <motion.span
+                          key={`bar-${heroIdx}`}
+                          initial={{ width: "0%" }}
+                          animate={{ width: "100%" }}
+                          transition={{ duration: 6.5, ease: "linear" }}
+                          className="block h-full bg-[#C8A97E]"
+                        />
+                      ) : (
+                        <span
+                          className={`block h-full transition-all duration-300 ${
+                            idx < heroIdx
+                              ? "w-full bg-white/55"
+                              : "w-0 bg-white/60 group-hover:w-1/2"
+                          }`}
+                        />
+                      )}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
-                  key={scene.kicker}
                   type="button"
-                  role="tab"
-                  aria-selected={idx === heroIdx}
-                  aria-label={`Cena ${idx + 1}`}
-                  onClick={() => setHeroIdx(idx)}
-                  className="group py-2 focus:outline-none"
+                  onClick={() => stepHero(-1)}
+                  aria-label="Cena anterior"
+                  className="h-8 w-8 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 flex items-center justify-center text-[#F6F3EE]/80 hover:text-[#F6F3EE] transition-colors"
                 >
-                  <span className="block h-[2px] w-full rounded-full bg-white/25 overflow-hidden">
-                    <span
-                      className={`block h-full transition-all duration-500 ${
-                        idx === heroIdx
-                          ? "w-full bg-[#C8A97E]"
-                          : "w-0 bg-white/60 group-hover:w-1/2"
-                      }`}
-                    />
-                  </span>
+                  <ChevronLeft className="w-4 h-4" />
                 </button>
-              ))}
+                <button
+                  type="button"
+                  onClick={() => stepHero(1)}
+                  aria-label="Próxima cena"
+                  className="h-8 w-8 rounded-full border border-white/15 bg-white/5 hover:bg-white/15 flex items-center justify-center text-[#F6F3EE]/80 hover:text-[#F6F3EE] transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
         </section>
